@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gian's study planner</title>
 <meta name="claude:search" content="A calm personal study planner website for an LPDP scholarship application and the IELTS Academic test, with one page per task and a left-hand menu. It gives a realistic daily session of up to one hour on weekdays and two to three hours at weekends, tracks study time with a timer, logs IELTS scores, lists LPDP documents and university requirements such as Imperial College London, exports the plan to Google Calendar, and keeps curated official study resources. Similar to a student portal, study tracker or scholarship application planner.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232b4a7e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2718%27 fill=%27white%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2321508f%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2718%27 fill=%27white%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Newsreader:opsz,wght@6..72,500..650&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, plain and practical; short sentences, no jargon
-   IDEA: a personal study planner website, one page per job, like a well-made student portal
-   PICTURE: today's session, a checklist with minutes and a progress bar, is the first thing you see
-   COLOUR+TYPE: soft neutral ground, white cards, one muted navy for actions, green only for progress; Inter throughout
-   LAYOUT: left menu on desktop, scrolling tabs on mobile, one readable column of cards per page */
-:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#15181e);--sf:light-dark(#fff,#1c2028);--sf2:light-dark(#f8f8f6,#222731);--bd:light-dark(#e2e2dd,#2e3440);--ink:light-dark(#1f2430,#e3e5ea);--mut:light-dark(#5f6573,#a0a6b3);--br:light-dark(#2b4a7e,#9db4e0);--brs:light-dark(#e9eef6,#243049);--on:light-dark(#fff,#15181e);--ok:light-dark(#2f7a5f,#7cc4a5);--oks:light-dark(#e6f2ec,#1f3a31);--wa:light-dark(#9a5b13,#e0b070);--was:light-dark(#fbf1e2,#3a2f1e);--da:light-dark(#b03a2e,#ef8f84)}
+   IDEA: a quiet personal study portal: one thing to do today, everything else folded away
+   PICTURE: a white side menu, then a soft tinted summary with four big numbers
+   COLOUR+TYPE: cool paper ground, white cards, one muted blue for actions, green only for progress; Newsreader for headings and numbers, Inter for text
+   LAYOUT: grouped side menu on desktop, scrolling tabs on mobile, one narrow reading column; detail sits behind "more" panels */
+:root{color-scheme:light dark;--serif:Newsreader,"Source Serif 4",Georgia,"Times New Roman",serif;--bg:light-dark(#f2f5f9,#0f1823);--sf:light-dark(#fff,#16212e);--sf2:light-dark(#f6f8fb,#1b2836);--bd:light-dark(#e0e7ef,#2a3a4c);--ink:light-dark(#1c2b40,#e4e9f0);--mut:light-dark(#566579,#9fadbf);--br:light-dark(#21508f,#8fb4ea);--brs:light-dark(#e8f0fa,#1c3150);--on:light-dark(#fff,#0f1823);--ok:light-dark(#246e53,#7cc4a5);--oks:light-dark(#e5f3ec,#1b3a30);--wa:light-dark(#8f5a12,#e0b070);--was:light-dark(#fbf1e1,#3a2f1e);--da:light-dark(#b03a2e,#ef8f84);--shc:light-dark(rgba(28,60,110,.07),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root[data-palette=teal]{--bg:light-dark(#f1f5f5,#121a1c);--sf:light-dark(#fff,#182224);--sf2:light-dark(#f6f9f9,#1e2a2d);--bd:light-dark(#dbe5e5,#2a3a3d);--br:light-dark(#1d6470,#7cc7cf);--brs:light-dark(#e3f0f1,#1d3a3e);--on:light-dark(#fff,#121a1c)}
 :root[data-palette=sage]{--bg:light-dark(#f3f4ef,#151915);--sf:light-dark(#fff,#1b201b);--sf2:light-dark(#f7f8f4,#222822);--bd:light-dark(#dfe2d6,#2f372f);--br:light-dark(#48654f,#9ec5a6);--brs:light-dark(#e7eee6,#263427);--on:light-dark(#fff,#151915)}
@@ -22,36 +22,53 @@
 :root[data-palette=clay]{--bg:light-dark(#f5f2ee,#1a1614);--sf:light-dark(#fff,#211c19);--sf2:light-dark(#f9f7f4,#28221e);--bd:light-dark(#e4ddd5,#382f29);--br:light-dark(#8a4b3a,#e0a894);--brs:light-dark(#f4e9e4,#3a2923);--on:light-dark(#fff,#1a1614)}
 :root[data-palette=graphite]{--bg:light-dark(#f4f4f4,#141414);--sf:light-dark(#fff,#1c1c1c);--sf2:light-dark(#f8f8f8,#242424);--bd:light-dark(#e0e0e0,#333);--br:light-dark(#353b45,#d0d4da);--brs:light-dark(#ececee,#2c2c2e);--on:light-dark(#fff,#141414)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
-h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance;font-weight:650}h1{font-size:clamp(24px,3vw,30px)}h2{font-size:19px}h3{font-size:16px}
-p{margin:0}.lead{color:var(--mut);margin-top:6px;max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px}
+html{scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.2}
+h1{font-size:clamp(30px,3.6vw,40px)}h2{font-size:22px}h3{font:650 16px/1.3 Inter,system-ui,sans-serif}
+p{margin:0}.lead{color:var(--mut);margin-top:8px;max-width:68ch;font-size:17px}.mut{color:var(--mut)}.small{font-size:14px}
+.eyebrow{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--br)}
+.headline{font:600 clamp(22px,2.6vw,28px)/1.25 var(--serif);max-width:32ch;margin-top:6px;text-wrap:balance}
 a{color:var(--br);text-underline-offset:3px}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{font-size:16px;min-height:44px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);width:100%}
-textarea{line-height:1.6;resize:vertical}
+input,select,textarea{font-size:16px;min-height:46px;padding:10px 14px;border:1px solid var(--bd);border-radius:10px;background:var(--sf);width:100%}
+textarea{line-height:1.65;resize:vertical}
 :focus-visible{outline:3px solid color-mix(in srgb,var(--br) 40%,transparent);outline-offset:2px}
-label{display:grid;gap:4px;font-size:14px;font-weight:550}label .mut{font-weight:400}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink)}
-.btn:hover{background:var(--sf2)}.btn.pri{background:var(--br);border-color:var(--br);color:var(--on)}.btn.pri:hover{filter:brightness(1.08)}.btn.sm{min-height:38px;padding:0 12px;font-size:14px}.btn:disabled{opacity:.55;cursor:default}
-.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:clamp(16px,2.2vw,22px)}
-.stackc{display:grid;gap:16px;align-content:start}
-.card-h{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
-.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gmain{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}label .mut{font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--bd);background:var(--sf);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--sf2)}.btn.pri{background:var(--br);border-color:var(--br);color:var(--on)}.btn.pri:hover{filter:brightness(1.08)}.btn.sm{min-height:40px;padding:0 14px;font-size:14px}.btn:disabled{opacity:.55;cursor:default}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:clamp(20px,2.6vw,28px);box-shadow:0 1px 2px var(--shc)}
+.stackc{display:grid;gap:20px;align-content:start}
+.card-h{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.gmain{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:1000px){.g2,.gmain{grid-template-columns:minmax(0,1fr)}}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);white-space:nowrap;color:var(--mut)}
-.chip{display:inline-block;font-size:12px;font-weight:650;padding:1px 8px;border-radius:999px;background:var(--sf2);color:var(--mut);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);white-space:nowrap;color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:650;padding:2px 9px;border-radius:999px;background:var(--sf2);color:var(--mut);white-space:nowrap}
 .chip.ok{background:var(--oks);color:var(--ok)}.chip.wa{background:var(--was);color:var(--wa)}.chip.br{background:var(--brs);color:var(--br)}
 .ok{color:var(--ok)}.bad{color:var(--da)}.warn{color:var(--wa)}
-.src{font-size:13px;color:var(--mut);margin-top:10px}.src a{color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--bd)}td{padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.src{font-size:13px;color:var(--mut);margin-top:14px}.src a{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--bd)}td{padding:12px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
 .fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .ai{display:none!important}body.has-ai .ai{display:inline-flex!important}body.has-ai .noai{display:none!important}
 .empty{color:var(--mut);font-size:15px;padding:10px 0}
 .x{border:0;background:none;color:var(--mut);cursor:pointer;min-height:36px;min-width:36px;border-radius:8px;font-size:18px}.x:hover{color:var(--da);background:var(--sf2)}
-.bar{height:8px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .4s ease}
+.bar{height:10px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .4s ease}
+/* folded detail panels: keep every page short, open only what you need */
+details.more{background:var(--sf);border:1px solid var(--bd);border-radius:16px;box-shadow:0 1px 2px var(--shc)}
+details.more>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:18px clamp(20px,2.6vw,28px);font:600 20px/1.25 var(--serif);border-radius:16px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;margin:-3px 4px 0 0}
+details.more[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+details.more>summary:hover{background:var(--sf2)}
+details.more>summary small{display:block;font:400 14px/1.4 Inter,system-ui,sans-serif;color:var(--mut);margin-top:3px}
+details.more>.dbody{padding:2px clamp(20px,2.6vw,28px) clamp(20px,2.6vw,28px)}
+details.inl>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;font-weight:600;font-size:14px;background:var(--sf)}
+details.inl>summary::-webkit-details-marker{display:none}
+details.inl[open]>summary{background:var(--brs);color:var(--br);border-color:var(--br)}
+details.inl>.dbody{margin-top:16px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.stack td.empty{padding-inline-start:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -59,132 +76,176 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 <body>
 
 <style>
-.hdr{position:sticky;top:0;z-index:20;background:var(--sf);border-bottom:1px solid var(--bd)}
-.hin{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(3vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:650}
-.logo{width:32px;height:32px;border-radius:8px;background:var(--br);color:var(--on);display:grid;place-items:center;font-weight:700}
-.brand small{display:block;font-weight:400;font-size:13px;color:var(--mut);line-height:1.2}
+.app{display:grid;grid-template-columns:268px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sf);border-right:1px solid var(--bd);padding:30px 18px 20px;display:flex;flex-direction:column}
+.id{display:grid;justify-items:center;text-align:center;gap:6px;padding:0 8px 18px;text-decoration:none;color:var(--ink)}
+.logo{width:80px;height:80px;border-radius:50%;background:var(--brs);color:var(--br);font:600 36px/1 var(--serif);display:grid;place-items:center;box-shadow:0 0 0 7px color-mix(in srgb,var(--br) 8%,transparent);margin-bottom:10px}
+#brandName{font:600 21px/1.2 var(--serif)}
+.id small{color:var(--mut);font-size:13px}
+.side{display:grid;gap:2px}
+.grp{margin:0;padding:20px 12px 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.side a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:550;font-size:15px}
+.side a i{font-style:normal;font-size:12px;color:var(--mut);width:20px}
+.side a:hover{background:var(--sf2)}
+.side a[aria-current=page]{background:var(--brs);color:var(--br);font-weight:650;box-shadow:inset 3px 0 var(--br)}.side a[aria-current=page] i{color:var(--br)}
+.rail-foot{margin-top:auto;padding:22px 8px 0}
 #status b{width:8px;height:8px;border-radius:50%;background:var(--mut)}#status.saved b{background:var(--ok)}#status.saving b{background:var(--wa)}#status.err b{background:var(--da)}
-.shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;padding:24px max(3vw,16px) 56px}
-.side{position:sticky;top:76px;align-self:start;display:grid;gap:2px}
-.side a{padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
-.side a:hover{background:var(--sf2)}.side a[aria-current=page]{background:var(--brs);color:var(--br);font-weight:650}
-.page{display:none}.page.on{display:grid;gap:16px}
+main{width:100%;max-width:1100px;margin:0 auto;padding:48px clamp(20px,4vw,56px) 96px}
+.page{display:none}.page.on{display:grid;gap:24px;align-content:start}
 .ph{margin-bottom:4px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:50}#toast.on{opacity:1}
-@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);padding-top:0}.side{position:sticky;top:53px;z-index:10;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--bg);margin:0 calc(-1*max(3vw,16px));padding:8px max(3vw,16px);border-bottom:1px solid var(--bd)}.side::-webkit-scrollbar{display:none}.side a{flex:none}.page.on{padding-top:16px}#status span{display:none}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:50}#toast.on{opacity:1}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr)}
+.rail{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;z-index:20;padding:10px 16px 0;border-right:0;border-bottom:1px solid var(--bd)}
+.id{display:flex;align-items:center;gap:10px;padding:0;text-align:left}.logo{width:38px;height:38px;font-size:19px;box-shadow:none;margin:0}#brandName{font-size:18px}.id small{display:none}
+.rail-foot{margin:0 0 0 auto;padding:0}#status span{display:none}#status{padding:6px}
+.side{order:3;flex:0 0 100%;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:10px 0 10px}.side::-webkit-scrollbar{display:none}
+.grp{display:none}.side a{flex:none;padding:8px 14px;border-radius:999px}.side a i{display:none}.side a[aria-current=page]{box-shadow:none}
+main{padding:24px 16px 72px}
+}
 </style>
-<header class="hdr"><div class="hin">
-  <a class="brand" href="#today"><span class="logo" aria-hidden="true" id="logoL">G</span><span><span id="brandName">Gian's study planner</span><small>LPDP 2027 · IELTS · Imperial</small></span></a>
-  <span id="status" class="pill"><b></b><span>Loading…</span></span>
-</div></header>
-
-<div class="shell">
-<nav class="side" aria-label="Pages">
-  <a href="#today">Today</a><a href="#plan">Study plan</a><a href="#scores">IELTS scores</a><a href="#lpdp">LPDP</a><a href="#universities">Universities</a><a href="#timeline">Timeline</a><a href="#essays">Essays &amp; interview</a><a href="#materials">Materials</a><a href="#resources">Resources</a><a href="#account">Settings &amp; data</a>
-</nav>
+<div class="app">
+<aside class="rail">
+  <a class="id" href="#today"><span class="logo" aria-hidden="true" id="logoL">G</span><b id="brandName">Gian's study planner</b><small>LPDP 2027 · IELTS · Imperial</small></a>
+  <nav class="side" aria-label="Pages">
+    <p class="grp">Study</p>
+    <a href="#today"><i>01</i>Today</a><a href="#plan"><i>02</i>Study plan</a><a href="#scores"><i>03</i>IELTS scores</a>
+    <p class="grp">Apply</p>
+    <a href="#lpdp"><i>04</i>LPDP</a><a href="#universities"><i>05</i>Universities</a><a href="#timeline"><i>06</i>Timeline</a><a href="#essays"><i>07</i>Essays &amp; interview</a>
+    <p class="grp">Library</p>
+    <a href="#materials"><i>08</i>Materials</a><a href="#resources"><i>09</i>Resources</a>
+    <p class="grp">Account</p>
+    <a href="#account"><i>10</i>Settings &amp; data</a>
+  </nav>
+  <div class="rail-foot"><span id="status" class="pill"><b></b><span>Loading…</span></span></div>
+</aside>
 <main>
 
 <style>
-.blocks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.blocks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--bd);border-radius:10px;padding:12px}
-.blocks input[type=checkbox]{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--ok)}
-.blocks li.done{background:var(--oks);border-color:transparent}.blocks li.done .bt{color:var(--mut);text-decoration:line-through}
-.blocks .bm{font-size:14px;font-weight:600;white-space:nowrap}
-.blocks .bs{display:block;font-size:13px;color:var(--mut);margin-top:2px}
-.quick{margin-top:12px;border:1px dashed var(--bd);border-radius:10px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
-.quick input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--ok)}
-.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
-#tmrTime{font-size:26px;font-weight:650;min-width:84px}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
-.days div{border:1px solid var(--bd);border-radius:8px;padding:6px 4px;text-align:center;font-size:12px;color:var(--mut)}
-.days b{display:block;font-size:13px;color:var(--ink)}.days .done{background:var(--oks);border-color:transparent;color:var(--ok)}.days .part{background:var(--was);border-color:transparent;color:var(--wa)}.days .now{outline:2px solid var(--br);outline-offset:1px}
-.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}.next li{display:flex;justify-content:space-between;gap:12px;font-size:15px}.next b{white-space:nowrap}
-.rd{display:grid;gap:8px;margin-top:12px}.rd div{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:14px}.rd span:last-child{text-align:right;font-weight:600}
+.glance{background:var(--brs);border:1px solid color-mix(in srgb,var(--br) 14%,transparent);border-radius:20px;padding:clamp(24px,3.2vw,38px)}
+.glance h2{font-size:clamp(25px,3vw,34px);max-width:22ch;line-height:1.18}
+.glance>p.sub{margin-top:10px;color:var(--ink);opacity:.78;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:28px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--br) 20%,transparent)}
+.kpi{padding:0 22px;border-left:1px solid color-mix(in srgb,var(--br) 20%,transparent);display:grid;gap:3px;align-content:start}.kpi:first-child{padding-left:0;border-left:0}
+.kpi span{font-size:13px;color:var(--ink);opacity:.72;font-weight:600}
+.kpi b{font:600 clamp(28px,3vw,38px)/1.1 var(--serif);font-variant-numeric:lining-nums tabular-nums}
+.kpi small{font-size:13px;color:var(--ink);opacity:.72}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 0}.kpi:nth-child(3){padding-left:0;border-left:0}}
+.blocks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.blocks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--sf2);border-radius:12px;padding:15px 16px}
+.blocks input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ok)}
+.blocks li.done{background:var(--oks)}.blocks li.done .bt{color:var(--mut);text-decoration:line-through}
+.blocks .bm{font-size:14px;font-weight:600;white-space:nowrap;color:var(--mut)}
+.blocks .bs{display:block;font-size:14px;color:var(--mut);margin-top:3px}
+.quick{margin-top:12px;border:1px dashed var(--bd);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;font-size:15px}
+.quick input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ok)}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px;padding-top:20px;border-top:1px solid var(--bd)}
+#tmrTime{font:600 34px/1 var(--serif);min-width:104px;font-variant-numeric:lining-nums tabular-nums}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:16px 0 14px}
+.days div{border-radius:10px;padding:8px 2px;text-align:center;font-size:12px;color:var(--mut);background:var(--sf2)}
+.days b{display:block;font-size:13px;color:var(--ink)}.days .done{background:var(--oks);color:var(--ok)}.days .part{background:var(--was);color:var(--wa)}.days .now{outline:2px solid var(--br);outline-offset:1px}
+.next{list-style:none;margin:14px 0 0;padding:0;display:grid}.next li{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:13px 0;border-top:1px solid var(--bd)}.next li:first-child{border-top:0;padding-top:0}.next b{white-space:nowrap}
+.rd{display:grid;gap:12px}.rd div{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:14px}.rd span:last-child{text-align:right;font-weight:600}
 </style>
 <section class="page" id="p-today">
-  <div class="ph"><h1 id="hello">Hello, Gian</h1><p class="lead" id="todaySub"></p></div>
+  <div class="ph"><p class="eyebrow" id="todaySub"></p><h1 id="hello">Hello, Gian</h1></div>
+  <article class="glance">
+    <p class="eyebrow">At a glance</p>
+    <h2 id="glanceHead">Loading…</h2>
+    <p class="sub" id="glanceSub"></p>
+    <div class="kpis">
+      <div class="kpi"><span>Today</span><b id="kToday">–</b><small id="kTodayS"></small></div>
+      <div class="kpi"><span>This week</span><b id="kWeek">–</b><small>study days</small></div>
+      <div class="kpi"><span>Streak</span><b id="kStreak">–</b><small id="kStreakS"></small></div>
+      <div class="kpi"><span>Next up</span><b id="kNext">–</b><small id="kNextS"></small></div>
+    </div>
+  </article>
   <div class="gmain">
     <div class="stackc">
       <article class="card">
-        <div class="card-h"><div><h2 id="sessTitle">Today's session</h2><p class="mut small" id="sessMeta"></p></div><a class="btn sm" id="gcalToday" href="#" target="_blank" rel="noopener">Add to Google Calendar</a></div>
-        <div class="bar"><i id="todayBar" style="width:0"></i></div><p class="small mut" id="todayProg" style="margin:6px 0 14px"></p>
+        <div class="card-h"><div><h2 id="sessTitle">Today's session</h2><p class="mut small" id="sessMeta" style="margin-top:4px"></p></div><a class="btn sm" id="gcalToday" href="#" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+        <div class="bar"><i id="todayBar" style="width:0"></i></div><p class="small mut" id="todayProg" style="margin:8px 0 18px"></p>
         <ul class="blocks" id="todayBlocks"></ul>
         <div class="quick" id="quickBox"></div>
-        <div class="timer"><span id="tmrTime" aria-live="off">00:00</span><button class="btn sm pri" data-act="tmrToggle" id="tmrBtn">Start timer</button><button class="btn sm" data-act="tmrStop">Stop and log</button><span class="small mut">Times any study and adds it to today.</span></div>
+        <div class="timer"><span id="tmrTime" aria-live="off">00:00</span><button class="btn sm pri" data-act="tmrToggle" id="tmrBtn">Start timer</button><button class="btn sm" data-act="tmrStop">Stop and log</button></div>
       </article>
-      <form class="card" id="sessForm">
-        <h2>Log other study</h2>
-        <p class="small mut" style="margin:4px 0 12px">For practice outside the plan, like a class, a podcast or an LPDP webinar.</p>
-        <div class="fields"><label>Date<input type="date" id="sDate" required></label><label>Skill<select id="sSkill"></select></label><label>Minutes<input type="number" id="sMin" min="5" max="600" step="5" value="30" required></label></div>
-        <label style="margin-top:12px">Note <span class="mut">optional</span><input id="sNote" maxlength="140" placeholder="e.g. IDP Masterclass webinar"></label>
-        <button class="btn pri" style="margin-top:14px">Add to log</button>
-      </form>
+      <details class="more"><summary><span>Log other study<small>Class, podcast or webinar outside the plan</small></span></summary>
+        <form class="dbody" id="sessForm">
+          <div class="fields"><label>Date<input type="date" id="sDate" required></label><label>Skill<select id="sSkill"></select></label><label>Minutes<input type="number" id="sMin" min="5" max="600" step="5" value="30" required></label></div>
+          <label style="margin-top:16px"><span>Note <span class="mut">optional</span></span><input id="sNote" maxlength="140" placeholder="e.g. IDP Masterclass webinar"></label>
+          <button class="btn pri" style="margin-top:18px">Add to log</button>
+        </form>
+      </details>
     </div>
     <div class="stackc">
       <article class="card"><h2>This week</h2><div class="days" id="weekDots"></div><p class="small" id="weekGoal"></p></article>
-      <article class="card"><h2 style="margin-bottom:12px">Coming up</h2><ul class="next" id="nextList"></ul></article>
-      <article class="card"><h2>Readiness</h2><p class="small mut" style="margin-top:4px">Based only on what you have logged.</p><div class="rd" id="readyList"></div></article>
+      <article class="card"><h2>Coming up</h2><ul class="next" id="nextList"></ul></article>
+      <details class="more"><summary><span>Readiness<small><span id="readySub">Based only on what you have logged</span></small></span></summary><div class="dbody"><div class="rd" id="readyList"></div></div></details>
     </div>
   </div>
 </section>
 
 <style>
-.ladder{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.ladder li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-top:1px solid var(--bd);align-items:start}.ladder li:first-child{border-top:0}
-.ladder b{font-size:14px;color:var(--mut);font-weight:600}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-.wd{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:13px;display:grid;gap:6px;align-content:start}
-.wd.today{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}.wd h3{font-size:14px}.wd .f{font-weight:600;font-size:13px}.wd ul{margin:0;padding-left:16px;color:var(--mut)}
+.ladder{list-style:none;margin:10px 0 0;padding:0;display:grid}
+.ladder li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;padding:16px 0;border-top:1px solid var(--bd);align-items:start}.ladder li:first-child{border-top:0}
+.ladder b{font-size:14px;color:var(--mut);font-weight:650}
+.week{display:grid;gap:8px}
+.wd{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 18px;border-radius:12px;background:var(--sf2)}
+.wd.today{background:var(--brs);box-shadow:inset 3px 0 var(--br)}
+.wd .dn b{display:block;font-weight:650;line-height:1.2}.wd .dn span{color:var(--mut);font-size:13px}
+.wd .df b{display:block;font-weight:650}.wd .df span{color:var(--mut);font-size:14px}
+.wd .dt{text-align:right;font-weight:600;white-space:nowrap;font-size:15px}.wd .dt .chip{display:block;margin-top:3px}
 .heat{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:3px;margin:10px 0}
 .heat i{border-radius:3px;background:var(--sf2);border:1px solid var(--bd)}
 .heat i[data-v="1"]{background:color-mix(in srgb,var(--ok) 25%,var(--sf));border-color:transparent}.heat i[data-v="2"]{background:color-mix(in srgb,var(--ok) 50%,var(--sf));border-color:transparent}.heat i[data-v="3"]{background:color-mix(in srgb,var(--ok) 75%,var(--sf));border-color:transparent}.heat i[data-v="4"]{background:var(--ok);border-color:transparent}
 .heat i.t{outline:2px solid var(--br);outline-offset:1px}
 .hb{display:grid;grid-template-columns:100px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{text-align:right;font-weight:600}
-@media(max-width:1000px){.week{grid-template-columns:minmax(0,1fr)}.wd{grid-template-columns:110px minmax(0,1fr);column-gap:12px}.wd ul{grid-column:2}}
-@media(max-width:600px){.ladder li{grid-template-columns:minmax(0,1fr)}.ladder li>span:last-child{justify-self:start}.wd{grid-template-columns:minmax(0,1fr)}.wd ul{grid-column:auto}}
+@media(max-width:600px){.ladder li{grid-template-columns:minmax(0,1fr);gap:4px}.ladder li>span:last-child{justify-self:start}.wd{grid-template-columns:48px minmax(0,1fr)}.wd .dt{grid-column:2;text-align:left}.wd .dt .chip{display:inline-block}}
 </style>
 <section class="page" id="p-plan">
-  <div class="ph"><h1>Study plan</h1><p class="lead">Built around the time you really have: up to one hour on weekdays and two to three hours at weekends. Each day is small enough to finish; together they reach the test-day target.</p></div>
+  <div class="ph"><p class="eyebrow">Study</p><h1>Study plan</h1><p class="lead">Small days you can finish, adding up to your test-day target.</p></div>
   <article class="card">
-    <h2 style="margin-bottom:12px">Your time and target</h2>
-    <div class="fields">
-      <label>Weekdays<select data-bind="profile.wd" data-num><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
-      <label>Weekend days<select data-bind="profile.we" data-num><option value="120">2 hours</option><option value="150">2½ hours</option><option value="180">3 hours</option></select></label>
-      <label>Weekday start<input type="time" data-bind="profile.wdTime"></label>
-      <label>Weekend start<input type="time" data-bind="profile.weTime"></label>
-      <label>Official IELTS date<input type="date" data-bind="profile.testDate"></label>
-      <label>Your level now<select data-bind="profile.start" id="startSel"></select></label>
-      <label>Weakest skill<select data-bind="profile.weak"><option value="L">Listening</option><option value="R">Reading</option><option value="W">Writing</option><option value="S">Speaking</option></select></label>
-      <label>IELTS target<select data-bind="profile.level"><option value="lpdp">LPDP 6.5</option><option value="std">Imperial 6.5</option><option value="hi">Imperial 7.0</option></select></label>
-    </div>
-    <p class="small" id="planSum" style="margin-top:12px"></p>
-    <div style="margin-top:12px"><button class="btn sm" data-act="restartPlan">Restart plan from this week</button></div>
-  </article>
-  <article class="card"><h2 style="margin-bottom:8px">Goals, small to big</h2><ol class="ladder" id="ladder"></ol></article>
-  <article class="card">
-    <div class="card-h"><div><h2 id="wkTitle">This week</h2><p class="small mut" id="wkSub"></p></div><div style="display:flex;gap:6px"><button class="btn sm" data-act="wk" data-d="-1" aria-label="Previous week">←</button><button class="btn sm" data-act="wk" data-d="0">This week</button><button class="btn sm" data-act="wk" data-d="1" aria-label="Next week">→</button></div></div>
+    <div class="card-h"><div><h2 id="wkTitle">This week</h2><p class="small mut" id="wkSub" style="margin-top:4px"></p></div><div style="display:flex;gap:6px"><button class="btn sm" data-act="wk" data-d="-1" aria-label="Previous week">←</button><button class="btn sm" data-act="wk" data-d="0">This week</button><button class="btn sm" data-act="wk" data-d="1" aria-label="Next week">→</button></div></div>
     <div class="week" id="weekGrid"></div>
   </article>
-  <article class="card"><h2 style="margin-bottom:6px">Checkpoints every four weeks</h2><p class="small mut" id="cpNote" style="margin-bottom:8px"></p><div class="scroll"><table class="stack" id="cpTable"></table></div></article>
+  <article class="card"><h2>Goals, small to big</h2><p class="small mut" id="planSum" style="margin-top:8px"></p><ol class="ladder" id="ladder"></ol></article>
   <article class="card" id="calCard">
     <h2>Put the plan in Google Calendar</h2>
-    <p class="small mut" style="margin:4px 0 14px" id="calNote"></p>
+    <p class="small mut" style="margin:6px 0 18px" id="calNote"></p>
     <div style="display:flex;flex-wrap:wrap;gap:10px">
       <a class="btn" id="gcalWd" href="#" target="_blank" rel="noopener">Add weekday study block</a>
       <a class="btn" id="gcalWe" href="#" target="_blank" rel="noopener">Add weekend study block</a>
       <button class="btn pri" data-act="icsAll">Download every session (.ics)</button>
       <button class="btn" data-act="icsWeek">Download this week (.ics)</button>
     </div>
-    <p class="small mut" style="margin-top:12px">The two block buttons open Google Calendar with a repeating event ready to save. The .ics file holds each day's tasks in the event description: in Google Calendar choose Settings → Import &amp; export → Import.</p>
+    <details class="inl" style="margin-top:16px"><summary>How this works</summary><p class="small mut dbody">The two block buttons open Google Calendar with a repeating event ready to save. The .ics file holds each day's tasks in the event description: in Google Calendar choose Settings → Import &amp; export → Import.</p></details>
   </article>
-  <article class="card">
-    <h2>Study log</h2>
-    <div class="scroll"><div class="heat" id="heat"></div></div>
-    <p class="small mut">Last 16 weeks · darker = more minutes (under 30, 30–59, 60–119, 120+)</p>
-    <h3 style="margin-top:16px">This week by skill</h3><div id="skillBars"></div>
-    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">All sessions</summary><div class="scroll"><table class="stack" id="sessTable" style="margin-top:8px"></table></div></details>
-  </article>
+  <details class="more"><summary><span>Time and target<small>Hours per day, start times, test date, level</small></span></summary>
+    <div class="dbody">
+      <div class="fields">
+        <label>Weekdays<select data-bind="profile.wd" data-num><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+        <label>Weekend days<select data-bind="profile.we" data-num><option value="120">2 hours</option><option value="150">2½ hours</option><option value="180">3 hours</option></select></label>
+        <label>Weekday start<input type="time" data-bind="profile.wdTime"></label>
+        <label>Weekend start<input type="time" data-bind="profile.weTime"></label>
+        <label>Official IELTS date<input type="date" data-bind="profile.testDate"></label>
+        <label>Your level now<select data-bind="profile.start" id="startSel"></select></label>
+        <label>Weakest skill<select data-bind="profile.weak"><option value="L">Listening</option><option value="R">Reading</option><option value="W">Writing</option><option value="S">Speaking</option></select></label>
+        <label>IELTS target<select data-bind="profile.level"><option value="lpdp">LPDP 6.5</option><option value="std">Imperial 6.5</option><option value="hi">Imperial 7.0</option></select></label>
+      </div>
+      <div style="margin-top:18px"><button class="btn sm" data-act="restartPlan">Restart plan from this week</button></div>
+    </div>
+  </details>
+  <details class="more"><summary><span>Checkpoints every four weeks<small>A full mock each month, with an aim to steer by</small></span></summary>
+    <div class="dbody"><p class="small mut" id="cpNote" style="margin-bottom:10px"></p><div class="scroll"><table class="stack" id="cpTable"></table></div></div>
+  </details>
+  <details class="more"><summary><span>Study log<small>The last 16 weeks and this week by skill</small></span></summary>
+    <div class="dbody">
+      <div class="scroll"><div class="heat" id="heat"></div></div>
+      <p class="small mut">Last 16 weeks · darker = more minutes (under 30, 30–59, 60–119, 120+)</p>
+      <h3 style="margin-top:18px">This week by skill</h3><div id="skillBars"></div>
+      <details class="inl" style="margin-top:16px"><summary>All sessions</summary><div class="scroll dbody"><table class="stack" id="sessTable"></table></div></details>
+    </div>
+  </details>
 </section>
 
 <style>
@@ -197,8 +258,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}.facts div{background:var(--sf2);border-radius:10px;padding:12px}.facts b{display:block;font-size:18px}
 </style>
 <section class="page" id="p-scores">
-  <div class="ph"><h1>IELTS scores</h1><p class="lead">Log every mock and every official result. The overall band is worked out the IELTS way: the average of four skills, rounded to the nearest half band.</p></div>
-  <article class="card"><div class="card-h"><h2>Score history</h2><span class="small mut" id="chartKey"></span></div><div class="fig" id="chartFig"><svg id="chart" role="img" aria-label="IELTS overall scores over time against target lines"></svg></div><p class="empty" id="chartEmpty" style="text-align:center">No scores yet. Your first entry should be the diagnostic mock this weekend.</p></article>
+  <div class="ph"><p class="eyebrow">Study</p><h1>IELTS scores</h1><p class="headline" id="scoreHead"></p></div>
+  <article class="card" id="chartCard"><div class="card-h"><h2>Score history</h2><span class="small mut" id="chartKey"></span></div><div class="fig" id="chartFig"><svg id="chart" role="img" aria-label="IELTS overall scores over time against target lines"></svg></div><p class="empty" id="chartEmpty" style="text-align:center">No scores yet. Your first entry should be the diagnostic mock this weekend.</p></article>
   <div class="g2">
     <article class="card">
       <h2 style="margin-bottom:12px">Add a score</h2>
@@ -207,14 +268,15 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
         <div class="fields" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))"><label>Listening<input type="number" id="scL" min="0" max="9" step="0.5" required></label><label>Reading<input type="number" id="scR" min="0" max="9" step="0.5" required></label><label>Writing<input type="number" id="scW" min="0" max="9" step="0.5" required></label><label>Speaking<input type="number" id="scS" min="0" max="9" step="0.5" required></label></div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px"><button class="btn pri">Save score</button><span class="small mut" id="scPreview">Overall: –</span></div>
       </form>
+      <p class="small mut" style="margin-top:14px">Overall is the average of the four skills, rounded to the nearest half band, the IELTS way.</p>
     </article>
     <article class="card"><h2>Gap to your target</h2><p class="small mut" id="gapNote" style="margin:4px 0 14px"></p><div class="gaps" id="gapBars"></div><p class="small" id="validity" style="margin-top:14px"></p></article>
   </div>
   <article class="card"><h2 style="margin-bottom:8px">All scores</h2><div class="scroll"><table class="stack" id="scoreTable"></table></div></article>
-  <article class="card"><h2>About the test</h2>
+  <details class="more"><summary><span>About the test<small>Format, timing and cost</small></span></summary><div class="dbody">
     <div class="facts"><div><b>2 h 45 min</b>Listening 30, Reading 60, Writing 60, Speaking 11–14 minutes</div><div><b>40 + 40</b>questions in Listening and in Reading</div><div><b>2 tasks</b>Academic Writing: a visual-data report and an essay</div><div><b>±Rp3.6 m</b>IELTS on computer at IDP Indonesia; check the current price before booking</div></div>
     <p class="src">Sources: <a href="https://takeielts.britishcouncil.org/take-ielts/test-format" target="_blank" rel="noopener">British Council test format</a> · <a href="https://ielts.idp.com/indonesia/english-tests/cambridge/cambridge-exam-fees" target="_blank" rel="noopener">IDP Indonesia fees</a></p>
-  </article>
+  </div></details>
 </section>
 
 <style>
@@ -231,18 +293,17 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.routes{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="page" id="p-lpdp">
-  <div class="ph"><h1>LPDP</h1><p class="lead">The 2027 guide is not out yet, so this page follows the 2026 batch 2 rules. Re-check everything when LPDP publishes the 2027 guide.</p></div>
+  <div class="ph"><p class="eyebrow">Apply</p><h1>LPDP</h1><p class="lead">The 2027 guide is not out yet, so this page follows the 2026 batch 2 rules. Re-check when LPDP publishes it.</p></div>
   <article class="card">
     <h2>Choose your route</h2>
     <div class="routes">
       <label class="route"><input type="radio" name="route" value="A" data-bind="profile.path"><b>Route A · LPDP batch 1, 2027</b><span id="routeA"></span></label>
       <label class="route"><input type="radio" name="route" value="B" data-bind="profile.path"><b>Route B · LPDP batch 2, 2027</b><span id="routeB"></span></label>
     </div>
-    <div class="fields" style="margin-top:12px;max-width:420px"><label>Or set your own target date <span class="mut">overrides the estimate</span><input type="date" data-bind="profile.customDate"></label></div>
+    <div class="fields" style="margin-top:12px;max-width:420px"><label><span>Or set your own target date <span class="mut">overrides the estimate</span></span><input type="date" data-bind="profile.customDate"></label></div>
     <p class="src">2026 dates: <a href="https://journalarta.com/news/2026/11/07/beasiswa-lpdp-2027/" target="_blank" rel="noopener">Journal Arta (7 Nov 2026)</a>, <a href="https://dealls.com/pengembangan-karir/pendaftaran-beasiswa-lpdp" target="_blank" rel="noopener">Dealls</a>. As of 7 Nov 2026 LPDP had not announced 2027 dates.</p>
   </article>
-  <div class="g2">
-    <article class="card">
+  <article class="card">
       <h2>Am I eligible?</h2>
       <div class="fields" style="margin-top:12px">
         <label>Date of birth<input type="date" data-bind="profile.birth"></label>
@@ -254,8 +315,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       <ul class="checks" id="eligList"></ul>
       <p class="src">Rules: <a href="https://blog.itera.ac.id/?p=5334" target="_blank" rel="noopener">ITERA (age limits)</a> · <a href="https://www.idp.com/indonesia/blog/minimum-toefl-pte-ielts-requirement-lpdp-scholarship/?lang=en" target="_blank" rel="noopener">IDP (score minimums)</a> · <a href="https://katadata.co.id/amp/finansial/makro/6a43848a0b476/pendaftaran-beasiswa-lpdp-tahap-ii-dibuka-80-untuk-stem-industri-strategis" target="_blank" rel="noopener">Katadata (batch 2 changes)</a></p>
     </article>
-    <article class="card">
-      <h2>Key rules</h2>
+    </article>
+  <details class="more"><summary><span>Key rules<small>English, LoA, places and the return obligation</small></span></summary><div class="dbody">
       <ul class="checks">
         <li><span class="ic">1</span><span><b>English, master's abroad:</b> IELTS 6.5, TOEFL iBT 80 or PTE 58, issued within the last two years.</span></li>
         <li><span class="ic">2</span><span><b>Unconditional LoA:</b> removes the English-certificate requirement (2026 batch 2) and, for qualifying STEM/SHARE applicants, the aptitude test (SBS).</span></li>
@@ -264,13 +325,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       </ul>
       <div class="tags"><span>Food</span><span>Energy</span><span>Defence</span><span>AI &amp; semiconductors</span><span>Health</span><span>Downstreaming</span><span>Maritime</span><span>Manufacturing &amp; materials</span><span>Creative industries</span></div>
       <p class="src">STEM Strategic Industries fields, batch 2 2026.</p>
-    </article>
-  </div>
+    </div></details>
   <article class="card"><div class="card-h"><div><h2>Document checklist</h2><p class="small mut">Set a status, and attach a file from Materials when it is ready.</p></div><span class="pill" id="docSum"></span></div><div class="scroll"><table class="stack docs" id="docTable"></table></div></article>
-  <article class="card"><h2>Selection stages</h2>
+  <details class="more"><summary><span>Selection stages<small>From documents to the start of study</small></span></summary><div class="dbody">
     <ol class="steps"><li><b>Administration</b>Documents checked. Batch 2 2026: 3–27 Aug.</li><li><b>Aptitude test (SBS)</b>Online, 29 Sep–4 Oct 2026. Skipped with a qualifying LoA.</li><li><b>Interview</b>Motivation, study plan, contribution. 14 Oct–20 Nov 2026.</li><li><b>Final result</b>30 Nov 2026 (batch 2); 22 Jun 2026 (batch 1).</li><li><b>Study starts</b>From Jan 2027 (batch 2); from Jul 2026 (batch 1).</li></ol>
     <p class="src">Source: <a href="https://journalarta.com/news/2026/11/07/beasiswa-lpdp-2027/" target="_blank" rel="noopener">Journal Arta</a> · <a href="https://dealls.com/pengembangan-karir/pendaftaran-beasiswa-lpdp" target="_blank" rel="noopener">Dealls</a></p>
-  </article>
+  </div></details>
 </section>
 
 <style>
@@ -279,7 +339,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .status-sel{min-height:38px;padding:6px 10px;font-size:14px;width:auto}
 </style>
 <section class="page" id="p-universities">
-  <div class="ph"><h1>Universities</h1><p class="lead">Imperial is your reference. Add other programmes you are considering, and the table compares each with your best score.</p></div>
+  <div class="ph"><p class="eyebrow">Apply</p><h1>Universities</h1><p class="lead">Imperial is your reference. Add other programmes to compare them with your best score.</p></div>
   <article class="card imp">
     <div class="card-h" style="margin-bottom:0"><div><h2>Imperial College London</h2><p class="small mut">QS World University Rankings 2027: =2nd</p></div></div>
     <dl>
@@ -305,15 +365,14 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
       </div>
       <label style="margin-top:12px">Course page link<input type="url" data-bind="unis.imp.link" placeholder="https://www.imperial.ac.uk/study/courses/…"></label>
     </article>
-    <form class="card" id="uniForm">
-      <h2 style="margin-bottom:12px">Add another programme</h2>
+    <details class="more"><summary><span>Add another programme<small>Compare it with your best score</small></span></summary><form class="dbody" id="uniForm">
       <div class="fields">
         <label>University<input id="uName" required maxlength="80"></label><label>Programme<input id="uProg" maxlength="80"></label>
         <label>IELTS overall<input type="number" id="uO" min="4" max="9" step="0.5" required></label><label>Minimum per skill<input type="number" id="uM" min="0" max="9" step="0.5"></label>
         <label>Deadline<input type="date" id="uD"></label><label>Link<input type="url" id="uL" placeholder="https://"></label>
       </div>
-      <button class="btn pri" style="margin-top:14px">Add programme</button>
-    </form>
+      <button class="btn pri" style="margin-top:18px">Add programme</button>
+    </form></details>
   </div>
   <article class="card"><h2>Comparison</h2><p class="small mut" id="cmpNote" style="margin:4px 0 8px"></p><div class="scroll"><table class="stack" id="cmpTable"></table></div></article>
 </section>
@@ -331,16 +390,16 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 @media(max-width:600px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .gh.l{display:none}.gantt .gl{border-bottom:0;padding-bottom:0}.gantt .gh span:nth-child(even){display:none}}
 </style>
 <section class="page" id="p-timeline">
-  <div class="ph"><h1>Timeline</h1><p class="lead">Every deadline on one line. Striped bars are estimates from the 2026 pattern, not announced dates. The red line is today.</p></div>
+  <div class="ph"><p class="eyebrow">Apply</p><h1>Timeline</h1><p class="lead">Every deadline on one line. Striped bars are estimates from the 2026 pattern. The red line is today.</p></div>
   <article class="card">
     <div class="card-h"><h2>Milestones</h2><button class="btn sm" data-act="tmpl" id="tmplBtn">Load template for my route</button></div>
     <div class="scroll"><div class="gantt" id="gantt"></div></div>
     <p class="legend"><span><i class="c-ielts"></i>IELTS</span><span><i class="c-lpdp"></i>LPDP</span><span><i class="c-uni"></i>University</span><span><i class="c-essay"></i>Essays</span><span><i class="c-other"></i>Other</span></p>
   </article>
-  <form class="card" id="tForm"><h2 style="margin-bottom:12px">Add a milestone</h2>
-    <div class="fields"><label>Milestone<input id="tT" required maxlength="80" placeholder="e.g. Ask my lecturer for a reference"></label><label>Start<input type="date" id="tS" required></label><label>End <span class="mut">optional</span><input type="date" id="tE"></label><label>Category<select id="tC"><option value="ielts">IELTS</option><option value="lpdp">LPDP</option><option value="uni">University</option><option value="essay">Essays</option><option value="other">Other</option></select></label></div>
-    <button class="btn pri" style="margin-top:14px">Add milestone</button>
-  </form>
+  <details class="more"><summary><span>Add a milestone</span></summary><form class="dbody" id="tForm">
+    <div class="fields"><label>Milestone<input id="tT" required maxlength="80" placeholder="e.g. Ask my lecturer for a reference"></label><label>Start<input type="date" id="tS" required></label><label><span>End <span class="mut">optional</span></span><input type="date" id="tE"></label><label>Category<select id="tC"><option value="ielts">IELTS</option><option value="lpdp">LPDP</option><option value="uni">University</option><option value="essay">Essays</option><option value="other">Other</option></select></label></div>
+    <button class="btn pri" style="margin-top:18px">Add milestone</button>
+  </form></details>
 </section>
 
 <style>
@@ -352,7 +411,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .ilog{display:grid;gap:8px;margin-top:10px}.ilog details{border:1px solid var(--bd);border-radius:8px;padding:0 12px}.ilog summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px}
 </style>
 <section class="page" id="p-essays">
-  <div class="ph"><h1>Essays and interview</h1><p class="lead">Draft here, check the length against the brief, and ask Claude for a reviewer's reading.</p></div>
+  <div class="ph"><p class="eyebrow">Apply</p><h1>Essays and interview</h1><p class="lead">Draft here, check the length, and ask Claude for a reviewer's reading.</p></div>
   <div class="gmain">
     <article class="card">
       <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-act="etab" data-k="contrib">LPDP contribution essay</button><button role="tab" aria-selected="false" data-act="etab" data-k="ps">Imperial personal statement</button></div>
@@ -392,7 +451,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .filters{display:flex;flex-wrap:wrap;gap:6px}.filters button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);font-size:14px;cursor:pointer}.filters button[aria-pressed=true]{background:var(--brs);color:var(--br);border-color:var(--br)}
 </style>
 <section class="page" id="p-materials">
-  <div class="ph"><h1>Materials</h1><p class="lead">Keep LPDP guides, IELTS practice sets, essay drafts and screenshots in one place. PDFs, images and text files can be turned into a summary and flashcards.</p></div>
+  <div class="ph"><p class="eyebrow">Library</p><h1>Materials</h1><p class="lead">LPDP guides, IELTS practice sets and drafts in one place. PDFs, images and text can become a summary and flashcards.</p></div>
   <div class="drop" id="drop">
     <h2>Add material</h2><p class="small mut" id="dropMsg">PDF, image, Markdown, CSV or text, up to 32 MB each.</p>
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end"><label>Category<select data-bind="profile.uploadTag" id="upTag"></select></label><label class="btn pri" id="pickBtn">Choose files<input type="file" id="fileIn" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.csv,.json,application/pdf,image/*,text/*"></label></div>
@@ -407,7 +466,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .res a{font-weight:600}.res p{font-size:14px;color:var(--mut);margin-top:2px}
 </style>
 <section class="page" id="p-resources">
-  <div class="ph"><h1>Resources</h1><p class="lead">Only official or academically established sources, checked on 10 December 2026. The study plan points to these.</p></div>
+  <div class="ph"><p class="eyebrow">Library</p><h1>Resources</h1><p class="lead">Only official or academically established sources, checked on 10 December 2026.</p></div>
   <div id="resList" class="stackc"></div>
   <article class="card"><h2>What to avoid</h2><ul style="margin:8px 0 0;padding-left:20px"><li>Sites that sell "leaked" or "predicted" exam questions. IELTS questions are not published in advance.</li><li>Writing or Speaking "band calculators" that are not based on the official band descriptors.</li><li>Unofficial LPDP "insider" tips that contradict the official guidebook. When in doubt, the guidebook wins.</li></ul></article>
 </section>
@@ -420,10 +479,10 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .sw{display:flex;flex:none}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.sw i+i{margin-left:-6px}
 </style>
 <section class="page" id="p-account">
-  <div class="ph"><h1>Settings and data</h1><p class="lead">Colours, your name, time zone, Claude connection and backups.</p></div>
+  <div class="ph"><p class="eyebrow">Account</p><h1>Settings and data</h1><p class="lead">Colours, your name, time zone, Claude connection and backups.</p></div>
   <article class="card" id="colours"><h2>Colours</h2><p class="small mut" style="margin-top:4px">Every theme is checked for comfortable contrast. Changes apply straight away and are saved with your data.</p>
     <div class="pal" role="radiogroup" aria-label="Colour theme">
-      <label><input type="radio" name="palette" value="navy" data-bind="profile.palette"><span class="sw"><i style="background:#f4f4f2"></i><i style="background:#2b4a7e"></i></span>Navy</label>
+      <label><input type="radio" name="palette" value="navy" data-bind="profile.palette"><span class="sw"><i style="background:#f2f5f9"></i><i style="background:#21508f"></i></span>Sky blue</label>
       <label><input type="radio" name="palette" value="teal" data-bind="profile.palette"><span class="sw"><i style="background:#f1f5f5"></i><i style="background:#1d6470"></i></span>Teal</label>
       <label><input type="radio" name="palette" value="sage" data-bind="profile.palette"><span class="sw"><i style="background:#f3f4ef"></i><i style="background:#48654f"></i></span>Sage green</label>
       <label><input type="radio" name="palette" value="plum" data-bind="profile.palette"><span class="sw"><i style="background:#f5f3f6"></i><i style="background:#6a4a7c"></i></span>Plum</label>
@@ -441,14 +500,12 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   </article>
   <article class="card"><h2>Claude connection</h2><p id="aiInfo" style="margin-top:8px"></p>
     <div id="keyBox" style="margin-top:12px;max-width:560px">
-      <label>Anthropic API key <span class="mut">saved only in this browser</span><input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…"></label>
+      <label><span>Anthropic API key <span class="mut">saved only in this browser</span></span><input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…"></label>
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><button class="btn pri" data-act="saveKey">Connect</button><button class="btn" data-act="clearKey">Disconnect</button></div>
       <p class="small mut" style="margin-top:10px">Create a key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>. API use is billed by Anthropic separately from a Claude subscription. Only use a key on your own device.</p>
     </div>
   </article>
-  <article class="card"><h2>Using this page outside Claude, or with another Claude account</h2>
-    <ul style="margin:8px 0 0;padding-left:20px"><li><b>Another Claude account:</b> share this page from Claude's Share menu. Each account that opens it gets its own private progress. An account that can only view saves progress in its own browser.</li><li><b>No Claude at all:</b> the same page works as a single .html file in any browser, or on a free host such as Netlify Drop or GitHub Pages. Progress is saved in that browser; use Export and Import to move it.</li></ul>
-  </article>
+  <details class="more"><summary><span>Use this page elsewhere<small>Another Claude account, or no Claude at all</small></span></summary><div class="dbody"><ul style="margin:0;padding-left:20px"><li><b>Another Claude account:</b> share this page from Claude's Share menu. Each account that opens it gets its own private progress. An account that can only view saves progress in its own browser.</li><li><b>No Claude at all:</b> the same page works as a single .html file in any browser, or on a free host such as Netlify Drop or GitHub Pages. Progress is saved in that browser; use Export and Import to move it.</li></ul></div></details>
 </section>
 
 </main>
@@ -707,7 +764,7 @@ async function saveFile(name,text){
 function renderShell(){const n=S.profile.name||'Gian';$('#brandName').textContent=n+"'s study planner";$('#logoL').textContent=(n[0]||'G').toUpperCase();document.title=n+"'s study planner"}
 function renderToday(){
  const t=today(),m=planModel(),dp=dayPlan(t,m),dd=dayDone(dp),h=new Date().getHours(),n=S.profile.name||'Gian';
- $('#hello').textContent=(h<11?'Good morning':h<15?'Good afternoon':h<18?'Good afternoon':'Good evening')+', '+n;
+ $('#hello').textContent=(h<11?'Good morning':h<18?'Good afternoon':'Good evening')+', '+n;
  $('#todaySub').textContent=`${dayName(t,true)}, ${fmtD(t)} · Week ${m.cur+1} of ${m.n} · ${PHN[dp.phase]} phase`;
  $('#sessTitle').textContent="Today's session: "+dp.focus;
  const tm=dp.we?S.profile.weTime:S.profile.wdTime;
@@ -715,12 +772,12 @@ function renderToday(){
  const pct=dp.total?Math.min(100,Math.round(dd.mins/dp.total*100)):0;$('#todayBar').style.width=(dd.q&&pct<100?Math.max(pct,25):pct)+'%';
  $('#todayProg').textContent=dp.total?`${dd.mins} of ${dp.total} minutes done${dd.counts?' · counts as a study day':''}`:'';
  $('#todayBlocks').innerHTML=dp.blocks.map((b,i)=>{const on=!!S.plan.done[bkey(t,i)],rl=RLINK[b.s];return `<li class="${on?'done':''}"><input type="checkbox" data-blk="${i}" data-date="${t}" ${on?'checked':''} aria-label="Done"><span><span class="bt">${esc(b.t)}</span>${rl?`<span class="bs">Use: <a href="${esc(rl[1])}" target="_blank" rel="noopener">${esc(rl[0])}</a></span>`:''}</span><span class="bm">${b.m} min</span></li>`}).join('')||`<li><span></span><span>${esc(dp.note)}</span><span></span></li>`;
- const qb=$('#quickBox');if(dp.quick){const on=!!S.plan.done[bkey(t,'q')];qb.hidden=false;qb.innerHTML=`<input type="checkbox" data-blk="q" data-date="${t}" ${on?'checked':''} aria-label="Done"><span><b>Busy day?</b> Do the 15-minute version instead: ${esc(dp.quick.t)}. It still counts toward your week.</span><span class="bm">15 min</span>`}else qb.hidden=true;
+ const qb=$('#quickBox');if(dp.quick){const on=!!S.plan.done[bkey(t,'q')];qb.hidden=false;qb.innerHTML=`<input type="checkbox" data-blk="q" data-date="${t}" ${on?'checked':''} aria-label="Done"><span><b>Short on time?</b> Do the 15-minute version: ${esc(dp.quick.t)}</span><span class="bm">15 min</span>`}else qb.hidden=true;
  $('#gcalToday').href=dp.total?gcal('IELTS study: '+dp.focus,t,tm,dp.total,dayText(dp)):'https://calendar.google.com/';
  // week
  const mo=monday(t);let cnt=0,h2='';for(let i=0;i<7;i++){const d=addDays(mo,i),p=dayPlan(d,m),x=dayDone(p);if(x.counts)cnt++;const cls=x.full?'done':x.counts?'part':'';h2+=`<div class="${cls} ${d===t?'now':''}" title="${esc(fmtD(d))}: ${x.mins} of ${p.total} min"><b>${dayName(d).slice(0,2)}</b>${x.full?'done':x.counts?x.mins+'m':d>t?hm(p.total).replace(' min','m'):'–'}</div>`}
  $('#weekDots').innerHTML=h2;
- $('#weekGoal').innerHTML=`Goal: study on <b>5 of 7 days</b> (15 minutes counts). So far: <b>${cnt}</b>${cnt>=5?' <span class="chip ok">goal met</span>':''}. Key task: ${esc(KEYTASK[dp.phase]||KEYTASK.fond)}. Streak: <b>${streak()}</b> day${streak()===1?'':'s'}.`;
+ $('#weekGoal').innerHTML=`Goal: <b>5 of 7 days</b>. A 15-minute session counts.${cnt>=5?' <span class="chip ok">goal met</span>':''}<br><span class="mut">Key task: ${esc(KEYTASK[dp.phase]||KEYTASK.fond)}</span>`;
  // coming up
  const ev=[];if(isDate(S.profile.testDate))ev.push([S.profile.testDate,'Official IELTS test']);
  const cp=checkpoints(m).find(c=>c.d>=t&&!c.fin);if(cp)ev.push([cp.d,'Checkpoint mock'+(cp.aim?' (aim '+cp.aim.toFixed(1)+')':'')]);
@@ -728,9 +785,22 @@ function renderToday(){
  if(isDate(S.unis.imp.deadline))ev.push([S.unis.imp.deadline,'Imperial application deadline']);
  for(const it of S.timeline.items)if(!it.done&&it.s>=t&&diff(t,it.s)<=45)ev.push([it.s,it.t]);
  ev.sort((a,b)=>a[0]<b[0]?-1:1);
- $('#nextList').innerHTML=ev.filter(e=>e[0]>=t).slice(0,6).map(([d,l])=>`<li><span>${esc(l)}<br><span class="small mut">${esc(fmtD(d))}</span></span><b>${diff(t,d)===0?'today':'in '+diff(t,d)+' d'}</b></li>`).join('')||'<li class="mut">Nothing scheduled. Set your IELTS date in Study plan.</li>';
+ $('#nextList').innerHTML=ev.filter(e=>e[0]>=t).slice(0,4).map(([d,l])=>`<li><span>${esc(l)}<br><span class="small mut">${esc(fmtD(d))}</span></span><b>${diff(t,d)===0?'today':'in '+diff(t,d)+' d'}</b></li>`).join('')||'<li class="mut">Nothing scheduled. Set your IELTS date in Study plan.</li>';
  const R=readiness();
  $('#readyList').innerHTML=[['IELTS vs target',R.ie,35],['LPDP documents',R.dc,35],['Contribution essay',R.es,15],['Imperial application',R.un,15]].map(([l,v])=>`<div><span>${l}</span><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span><span>${Math.round(v*100)}%</span></div>`).join('')+`<div style="border-top:1px solid var(--bd);padding-top:8px"><span><b>Overall</b></span><span></span><span>${R.pct}%</span></div>`;
+ // at a glance: four numbers and one plain sentence, from real data only
+ const up=ev.filter(e=>e[0]>=t),nx=up[0],tn=h<17?'Today':'Tonight',sk=streak();
+ let hd,sb;
+ if(!dp.total){hd='Today is a rest day.';sb=dp.note||'Nothing planned. Your streak is safe.'}
+ else if(dd.full){hd=`Today's session is done. Nice work, ${n}.`;sb='The next one is waiting tomorrow.'}
+ else if(dd.mins>0){hd=`You have started. ${Math.max(dp.total-dd.mins,0)} minutes to go.`;sb=dd.counts?'This already counts as a study day.':'15 minutes makes today count toward your week.'}
+ else{hd=`${tn}: ${dp.focus}, ${hm(dp.total)}.`;sb=`Planned for ${tm||'any time'}.`+(dp.quick?' On a busy day the 15-minute version still counts.':'')}
+ $('#glanceHead').textContent=hd;$('#glanceSub').textContent=sb;
+ $('#kToday').textContent=dp.total?`${dd.mins}/${dp.total}`:'–';$('#kTodayS').textContent=dp.total?'minutes done':'rest day';
+ $('#kWeek').textContent=cnt+'/5';
+ $('#kStreak').textContent=String(sk);$('#kStreakS').textContent=sk===1?'day in a row':'days in a row';
+ $('#kNext').textContent=nx?(diff(t,nx[0])===0?'today':diff(t,nx[0])+' d'):'–';$('#kNextS').textContent=nx?nx[1]:'Set your IELTS date';
+ $('#readySub').textContent=`Overall ${R.pct}%. Based only on what you have logged.`;
 }
 
 /* ---------- render: plan ---------- */
@@ -751,7 +821,7 @@ function renderPlan(){
  const ws=addDays(monday(t),wkOff*7),we2=addDays(ws,6);
  $('#wkTitle').textContent=wkOff===0?'This week':`Week of ${fmtD(ws,false)}`;
  $('#wkSub').textContent=`${fmtD(ws,false)} – ${fmtD(we2)} · ${PHN[phaseOf(m,ws)]} phase`;
- let g='';for(let i=0;i<7;i++){const d=addDays(ws,i),p=dayPlan(d,m),x=dayDone(p);g+=`<div class="wd ${d===t?'today':''}"><div><h3>${dayName(d)} ${parseD(d).getDate()}</h3><span class="mut">${p.total?hm(p.total):''}</span> ${x.full?'<span class="chip ok">done</span>':x.counts?'<span class="chip wa">'+x.mins+' min</span>':''}</div><div class="f">${esc(p.focus)}</div>${p.blocks.length?`<ul>${p.blocks.map(b=>`<li>${esc(SK[b.s])} · ${b.m}m</li>`).join('')}</ul>`:`<span class="mut">${esc(p.note)}</span>`}</div>`}
+ let g='';for(let i=0;i<7;i++){const d=addDays(ws,i),p=dayPlan(d,m),x=dayDone(p);g+=`<div class="wd ${d===t?'today':''}"><div class="dn"><b>${esc(dayName(d).slice(0,3))}</b><span>${parseD(d).getDate()}</span></div><div class="df"><b>${esc(p.focus)}</b><span>${p.blocks.length?p.blocks.map(b=>esc(SK[b.s])+' '+b.m+'m').join(' · '):esc(p.note)}</span></div><div class="dt">${p.total?hm(p.total):''}${x.full?'<span class="chip ok">done</span>':x.counts?'<span class="chip wa">'+x.mins+' min</span>':''}</div></div>`}
  $('#weekGrid').innerHTML=g;
  // checkpoints
  const base=S.profile.start!==''&&S.profile.start!=null;
@@ -761,7 +831,7 @@ function renderPlan(){
  const until=(m.hasTest?S.profile.testDate:addDays(m.start,m.n*7)).replace(/-/g,''),d1=nextDow(t,[1,2,3,4,5]),d2=nextDow(t,[6,0]);
  $('#gcalWd').href=gcal('IELTS study ('+wd+' min)',d1,S.profile.wdTime,wd,'Open your study planner to see today\'s tasks.\nWeekday plan: Mon Listening, Tue Writing Task 2, Wed Reading, Thu Speaking, Fri Writing Task 1 + weak skill.','RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL='+until);
  $('#gcalWe').href=gcal('IELTS study ('+hm(we)+')',d2,S.profile.weTime,we,'Open your study planner to see this weekend\'s tasks.','RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL='+until);
- $('#calNote').textContent=`Times use ${S.profile.tz} (${tzInfo()[0]}). Weekdays at ${S.profile.wdTime}, weekends at ${S.profile.weTime}; change them under "Your time and target".`;
+ $('#calNote').textContent=`Times use ${S.profile.tz} (${tzInfo()[0]}). Weekdays at ${S.profile.wdTime}, weekends at ${S.profile.weTime}; change them under "Time and target" below.`;
 }
 function renderLog(){
  const t=today(),start=addDays(monday(t),-15*7),byDay={};for(const s of S.ielts.sessions)byDay[s.date]=(byDay[s.date]||0)+(+s.mins||0);
@@ -776,7 +846,7 @@ function renderLog(){
 
 /* ---------- render: scores ---------- */
 function drawChart(){
- const s=$('#chart');const W=s.clientWidth,H=s.clientHeight;const sc=sorted();$('#chartEmpty').style.display=sc.length?'none':'block';$('#chartFig').style.display=sc.length?'block':'none';if(!W||!H||!sc.length)return;
+ const s=$('#chart');const W=s.clientWidth,H=s.clientHeight;const sc=sorted();$('#chartCard').style.display=sc.length?'':'none';$('#chartEmpty').style.display=sc.length?'none':'block';$('#chartFig').style.display=sc.length?'block':'none';if(!W||!H||!sc.length)return;
  const t=today(),L=lvl(),narrow=W<520;
  let d0=addDays(sc[0].date,-14);if(t<d0)d0=addDays(t,-14);let d1=isDate(S.profile.testDate)&&S.profile.testDate>t?addDays(S.profile.testDate,10):addDays(t,30);if(sc[sc.length-1].date>d1)d1=addDays(sc[sc.length-1].date,10);
  const lo=Math.max(3,Math.floor(Math.min(...sc.map(x=>x.o),L.o)-1)),hi=Math.min(9,Math.ceil(Math.max(...sc.map(x=>x.o),L.o)+.5));
@@ -798,6 +868,7 @@ function renderScores(){
  $('#chartKey').textContent='● official  ○ mock  — target';
  $('#scoreTable').innerHTML=sc.length?`<thead><tr><th>Date</th><th>Type</th><th class="n">L</th><th class="n">R</th><th class="n">W</th><th class="n">S</th><th class="n">Overall</th><th>Against target</th><th></th></tr></thead><tbody>${sc.map(s=>`<tr><td>${esc(fmtD(s.date))}</td><td>${s.type==='official'?'<b>Official</b>':'Mock'}</td><td class="n">${esc(s.l)}</td><td class="n">${esc(s.r)}</td><td class="n">${esc(s.w)}</td><td class="n">${esc(s.s)}</td><td class="n"><b>${s.o.toFixed(1)}</b></td><td>${meets(s,L)?'<span class="ok">meets '+esc(L.label)+'</span>':'<span class="warn">'+(s.o<L.o?(L.o-s.o).toFixed(1)+' below overall':'a skill below '+L.m.toFixed(1))+'</span>'}</td><td><button class="x" data-act="delScore" data-id="${esc(s.id)}" aria-label="Delete score">×</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty" data-l="">No scores yet.</td></tr></tbody>';
  const la=latest();
+ {const sh=$('#scoreHead');sh.textContent=!la?'No score yet. Your first one should be the diagnostic mock.':meets(la,L)?`Latest overall ${la.o.toFixed(1)} meets ${L.label}.`:la.o<L.o?`Latest overall ${la.o.toFixed(1)}. ${(L.o-la.o).toFixed(1)} to go for ${L.label}.`:`Latest overall ${la.o.toFixed(1)}, but one skill is below ${L.m.toFixed(1)}.`}
  $('#gapNote').textContent=(la?`Latest: ${la.type==='official'?'official test':'mock'} on ${fmtD(la.date)}. `:'Bars appear after your first score. ')+`Target: ${L.label}, ${L.o.toFixed(1)} overall${L.m?', '+L.m.toFixed(1)+' in each skill':''}.`;
  const pos=v=>(clamp(v,4,9)-4)/5*100;
  $('#gapBars').innerHTML=[['l','Listening'],['r','Reading'],['w','Writing'],['s','Speaking'],['o','Overall']].map(([k,n])=>{const v=la?la[k]:0,need=k==='o'?L.o:Math.max(L.m,0),gap=la?need-v:0;return `<div class="gap"><span>${n}</span><span class="tr"><span class="fl" style="width:${la?pos(v).toFixed(1):0}%;${k==='o'?'background:var(--ok)':''}"></span>${need?`<span class="tk" style="left:${pos(need).toFixed(1)}%"></span>`:''}</span><b>${la?v.toFixed(1):'–'}${la&&gap>0?` <span class="bad small">−${gap.toFixed(1)}</span>`:''}</b></div>`}).join('')+'<p class="small mut">Scale 4–9. The orange tick is what you need.</p>';

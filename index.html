@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gian's study planner</title>
+<meta name="claude:search" content="A calm personal study planner website for an LPDP scholarship application and the IELTS Academic test, with one page per task and a left-hand menu. It gives a realistic daily session of up to one hour on weekdays and two to three hours at weekends, tracks study time with a timer, logs IELTS scores, lists LPDP documents and university requirements such as Imperial College London, exports the plan to Google Calendar, and keeps curated official study resources. Similar to a student portal, study tracker or scholarship application planner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232b4a7e%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2718%27 fill=%27white%27 text-anchor=%27middle%27%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, plain and practical; short sentences, no jargon
+   IDEA: a personal study planner website, one page per job, like a well-made student portal
+   PICTURE: today's session, a checklist with minutes and a progress bar, is the first thing you see
+   COLOUR+TYPE: soft neutral ground, white cards, one muted navy for actions, green only for progress; Inter throughout
+   LAYOUT: left menu on desktop, scrolling tabs on mobile, one readable column of cards per page */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#15181e);--sf:light-dark(#fff,#1c2028);--sf2:light-dark(#f8f8f6,#222731);--bd:light-dark(#e2e2dd,#2e3440);--ink:light-dark(#1f2430,#e3e5ea);--mut:light-dark(#5f6573,#a0a6b3);--br:light-dark(#2b4a7e,#9db4e0);--brs:light-dark(#e9eef6,#243049);--on:light-dark(#fff,#15181e);--ok:light-dark(#2f7a5f,#7cc4a5);--oks:light-dark(#e6f2ec,#1f3a31);--wa:light-dark(#9a5b13,#e0b070);--was:light-dark(#fbf1e2,#3a2f1e);--da:light-dark(#b03a2e,#ef8f84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance;font-weight:650}h1{font-size:clamp(24px,3vw,30px)}h2{font-size:19px}h3{font-size:16px}
+p{margin:0}.lead{color:var(--mut);margin-top:6px;max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px}
+a{color:var(--br);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;min-height:44px;padding:9px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);width:100%}
+textarea{line-height:1.6;resize:vertical}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--br) 40%,transparent);outline-offset:2px}
+label{display:grid;gap:4px;font-size:14px;font-weight:550}label .mut{font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.btn:hover{background:var(--sf2)}.btn.pri{background:var(--br);border-color:var(--br);color:var(--on)}.btn.pri:hover{filter:brightness(1.08)}.btn.sm{min-height:38px;padding:0 12px;font-size:14px}.btn:disabled{opacity:.55;cursor:default}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:clamp(16px,2.2vw,22px)}
+.stackc{display:grid;gap:16px;align-content:start}
+.card-h{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.gmain{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1000px){.g2,.gmain{grid-template-columns:minmax(0,1fr)}}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);white-space:nowrap;color:var(--mut)}
+.chip{display:inline-block;font-size:12px;font-weight:650;padding:1px 8px;border-radius:999px;background:var(--sf2);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--oks);color:var(--ok)}.chip.wa{background:var(--was);color:var(--wa)}.chip.br{background:var(--brs);color:var(--br)}
+.ok{color:var(--ok)}.bad{color:var(--da)}.warn{color:var(--wa)}
+.src{font-size:13px;color:var(--mut);margin-top:10px}.src a{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--bd)}td{padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.ai{display:none!important}body.has-ai .ai{display:inline-flex!important}body.has-ai .noai{display:none!important}
+.empty{color:var(--mut);font-size:15px;padding:10px 0}
+.x{border:0;background:none;color:var(--mut);cursor:pointer;min-height:36px;min-width:36px;border-radius:8px;font-size:18px}.x:hover{color:var(--da);background:var(--sf2)}
+.bar{height:8px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .4s ease}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--bd)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.stack td.empty{padding-inline-start:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hdr{position:sticky;top:0;z-index:20;background:var(--sf);border-bottom:1px solid var(--bd)}
+.hin{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(3vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:650}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--br);color:var(--on);display:grid;place-items:center;font-weight:700}
+.brand small{display:block;font-weight:400;font-size:13px;color:var(--mut);line-height:1.2}
+#status b{width:8px;height:8px;border-radius:50%;background:var(--mut)}#status.saved b{background:var(--ok)}#status.saving b{background:var(--wa)}#status.err b{background:var(--da)}
+.shell{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:210px minmax(0,1fr);gap:28px;padding:24px max(3vw,16px) 56px}
+.side{position:sticky;top:76px;align-self:start;display:grid;gap:2px}
+.side a{padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.side a:hover{background:var(--sf2)}.side a[aria-current=page]{background:var(--brs);color:var(--br);font-weight:650}
+.page{display:none}.page.on{display:grid;gap:16px}
+.ph{margin-bottom:4px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:50}#toast.on{opacity:1}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);padding-top:0}.side{position:sticky;top:53px;z-index:10;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--bg);margin:0 calc(-1*max(3vw,16px));padding:8px max(3vw,16px);border-bottom:1px solid var(--bd)}.side::-webkit-scrollbar{display:none}.side a{flex:none}.page.on{padding-top:16px}#status span{display:none}}
+</style>
+<header class="hdr"><div class="hin">
+  <a class="brand" href="#today"><span class="logo" aria-hidden="true" id="logoL">G</span><span><span id="brandName">Gian's study planner</span><small>LPDP 2027 · IELTS · Imperial</small></span></a>
+  <span id="status" class="pill"><b></b><span>Loading…</span></span>
+</div></header>
+
+<div class="shell">
+<nav class="side" aria-label="Pages">
+  <a href="#today">Today</a><a href="#plan">Study plan</a><a href="#scores">IELTS scores</a><a href="#lpdp">LPDP</a><a href="#universities">Universities</a><a href="#timeline">Timeline</a><a href="#essays">Essays &amp; interview</a><a href="#materials">Materials</a><a href="#resources">Resources</a><a href="#account">Settings &amp; data</a>
+</nav>
+<main>
+
+<style>
+.blocks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.blocks li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--bd);border-radius:10px;padding:12px}
+.blocks input[type=checkbox]{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--ok)}
+.blocks li.done{background:var(--oks);border-color:transparent}.blocks li.done .bt{color:var(--mut);text-decoration:line-through}
+.blocks .bm{font-size:14px;font-weight:600;white-space:nowrap}
+.blocks .bs{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.quick{margin-top:12px;border:1px dashed var(--bd);border-radius:10px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+.quick input{width:22px;height:22px;min-height:0;margin:1px 0 0;accent-color:var(--ok)}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--bd)}
+#tmrTime{font-size:26px;font-weight:650;min-width:84px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:12px 0}
+.days div{border:1px solid var(--bd);border-radius:8px;padding:6px 4px;text-align:center;font-size:12px;color:var(--mut)}
+.days b{display:block;font-size:13px;color:var(--ink)}.days .done{background:var(--oks);border-color:transparent;color:var(--ok)}.days .part{background:var(--was);border-color:transparent;color:var(--wa)}.days .now{outline:2px solid var(--br);outline-offset:1px}
+.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}.next li{display:flex;justify-content:space-between;gap:12px;font-size:15px}.next b{white-space:nowrap}
+.rd{display:grid;gap:8px;margin-top:12px}.rd div{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:14px}.rd span:last-child{text-align:right;font-weight:600}
+</style>
+<section class="page" id="p-today">
+  <div class="ph"><h1 id="hello">Hello, Gian</h1><p class="lead" id="todaySub"></p></div>
+  <div class="gmain">
+    <div class="stackc">
+      <article class="card">
+        <div class="card-h"><div><h2 id="sessTitle">Today's session</h2><p class="mut small" id="sessMeta"></p></div><a class="btn sm" id="gcalToday" href="#" target="_blank" rel="noopener">Add to Google Calendar</a></div>
+        <div class="bar"><i id="todayBar" style="width:0"></i></div><p class="small mut" id="todayProg" style="margin:6px 0 14px"></p>
+        <ul class="blocks" id="todayBlocks"></ul>
+        <div class="quick" id="quickBox"></div>
+        <div class="timer"><span id="tmrTime" aria-live="off">00:00</span><button class="btn sm pri" data-act="tmrToggle" id="tmrBtn">Start timer</button><button class="btn sm" data-act="tmrStop">Stop and log</button><span class="small mut">Times any study and adds it to today.</span></div>
+      </article>
+      <form class="card" id="sessForm">
+        <h2>Log other study</h2>
+        <p class="small mut" style="margin:4px 0 12px">For practice outside the plan, like a class, a podcast or an LPDP webinar.</p>
+        <div class="fields"><label>Date<input type="date" id="sDate" required></label><label>Skill<select id="sSkill"></select></label><label>Minutes<input type="number" id="sMin" min="5" max="600" step="5" value="30" required></label></div>
+        <label style="margin-top:12px">Note <span class="mut">optional</span><input id="sNote" maxlength="140" placeholder="e.g. IDP Masterclass webinar"></label>
+        <button class="btn pri" style="margin-top:14px">Add to log</button>
+      </form>
+    </div>
+    <div class="stackc">
+      <article class="card"><h2>This week</h2><div class="days" id="weekDots"></div><p class="small" id="weekGoal"></p></article>
+      <article class="card"><h2 style="margin-bottom:12px">Coming up</h2><ul class="next" id="nextList"></ul></article>
+      <article class="card"><h2>Readiness</h2><p class="small mut" style="margin-top:4px">Based only on what you have logged.</p><div class="rd" id="readyList"></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.ladder{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ladder li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-top:1px solid var(--bd);align-items:start}.ladder li:first-child{border-top:0}
+.ladder b{font-size:14px;color:var(--mut);font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{border:1px solid var(--bd);border-radius:10px;padding:10px;font-size:13px;display:grid;gap:6px;align-content:start}
+.wd.today{border-color:var(--br);box-shadow:0 0 0 1px var(--br)}.wd h3{font-size:14px}.wd .f{font-weight:600;font-size:13px}.wd ul{margin:0;padding-left:16px;color:var(--mut)}
+.heat{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:3px;margin:10px 0}
+.heat i{border-radius:3px;background:var(--sf2);border:1px solid var(--bd)}
+.heat i[data-v="1"]{background:color-mix(in srgb,var(--ok) 25%,var(--sf));border-color:transparent}.heat i[data-v="2"]{background:color-mix(in srgb,var(--ok) 50%,var(--sf));border-color:transparent}.heat i[data-v="3"]{background:color-mix(in srgb,var(--ok) 75%,var(--sf));border-color:transparent}.heat i[data-v="4"]{background:var(--ok);border-color:transparent}
+.heat i.t{outline:2px solid var(--br);outline-offset:1px}
+.hb{display:grid;grid-template-columns:100px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px;margin-top:8px}.hb b{text-align:right;font-weight:600}
+@media(max-width:1000px){.week{grid-template-columns:minmax(0,1fr)}.wd{grid-template-columns:110px minmax(0,1fr);column-gap:12px}.wd ul{grid-column:2}}
+@media(max-width:600px){.ladder li{grid-template-columns:minmax(0,1fr)}.ladder li>span:last-child{justify-self:start}.wd{grid-template-columns:minmax(0,1fr)}.wd ul{grid-column:auto}}
+</style>
+<section class="page" id="p-plan">
+  <div class="ph"><h1>Study plan</h1><p class="lead">Built around the time you really have: up to one hour on weekdays and two to three hours at weekends. Each day is small enough to finish; together they reach the test-day target.</p></div>
+  <article class="card">
+    <h2 style="margin-bottom:12px">Your time and target</h2>
+    <div class="fields">
+      <label>Weekdays<select data-bind="profile.wd" data-num><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">60 min</option></select></label>
+      <label>Weekend days<select data-bind="profile.we" data-num><option value="120">2 hours</option><option value="150">2½ hours</option><option value="180">3 hours</option></select></label>
+      <label>Weekday start<input type="time" data-bind="profile.wdTime"></label>
+      <label>Weekend start<input type="time" data-bind="profile.weTime"></label>
+      <label>Official IELTS date<input type="date" data-bind="profile.testDate"></label>
+      <label>Your level now<select data-bind="profile.start" id="startSel"></select></label>
+      <label>Weakest skill<select data-bind="profile.weak"><option value="L">Listening</option><option value="R">Reading</option><option value="W">Writing</option><option value="S">Speaking</option></select></label>
+      <label>IELTS target<select data-bind="profile.level"><option value="lpdp">LPDP 6.5</option><option value="std">Imperial 6.5</option><option value="hi">Imperial 7.0</option></select></label>
+    </div>
+    <p class="small" id="planSum" style="margin-top:12px"></p>
+    <div style="margin-top:12px"><button class="btn sm" data-act="restartPlan">Restart plan from this week</button></div>
+  </article>
+  <article class="card"><h2 style="margin-bottom:8px">Goals, small to big</h2><ol class="ladder" id="ladder"></ol></article>
+  <article class="card">
+    <div class="card-h"><div><h2 id="wkTitle">This week</h2><p class="small mut" id="wkSub"></p></div><div style="display:flex;gap:6px"><button class="btn sm" data-act="wk" data-d="-1" aria-label="Previous week">←</button><button class="btn sm" data-act="wk" data-d="0">This week</button><button class="btn sm" data-act="wk" data-d="1" aria-label="Next week">→</button></div></div>
+    <div class="week" id="weekGrid"></div>
+  </article>
+  <article class="card"><h2 style="margin-bottom:6px">Checkpoints every four weeks</h2><p class="small mut" id="cpNote" style="margin-bottom:8px"></p><div class="scroll"><table class="stack" id="cpTable"></table></div></article>
+  <article class="card" id="calCard">
+    <h2>Put the plan in Google Calendar</h2>
+    <p class="small mut" style="margin:4px 0 14px" id="calNote"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a class="btn" id="gcalWd" href="#" target="_blank" rel="noopener">Add weekday study block</a>
+      <a class="btn" id="gcalWe" href="#" target="_blank" rel="noopener">Add weekend study block</a>
+      <button class="btn pri" data-act="icsAll">Download every session (.ics)</button>
+      <button class="btn" data-act="icsWeek">Download this week (.ics)</button>
+    </div>
+    <p class="small mut" style="margin-top:12px">The two block buttons open Google Calendar with a repeating event ready to save. The .ics file holds each day's tasks in the event description: in Google Calendar choose Settings → Import &amp; export → Import.</p>
+  </article>
+  <article class="card">
+    <h2>Study log</h2>
+    <div class="scroll"><div class="heat" id="heat"></div></div>
+    <p class="small mut">Last 16 weeks · darker = more minutes (under 30, 30–59, 60–119, 120+)</p>
+    <h3 style="margin-top:16px">This week by skill</h3><div id="skillBars"></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">All sessions</summary><div class="scroll"><table class="stack" id="sessTable" style="margin-top:8px"></table></div></details>
+  </article>
+</section>
+
+<style>
+.gaps{display:grid;gap:12px}
+.gap{display:grid;grid-template-columns:86px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px}
+.gap .tr{position:relative;height:12px;background:var(--sf2);border:1px solid var(--bd);border-radius:999px}
+.gap .fl{position:absolute;inset:-1px auto -1px -1px;border-radius:999px;background:var(--br)}
+.gap .tk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--wa)}
+.gap b{text-align:right;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}.facts div{background:var(--sf2);border-radius:10px;padding:12px}.facts b{display:block;font-size:18px}
+</style>
+<section class="page" id="p-scores">
+  <div class="ph"><h1>IELTS scores</h1><p class="lead">Log every mock and every official result. The overall band is worked out the IELTS way: the average of four skills, rounded to the nearest half band.</p></div>
+  <article class="card"><div class="card-h"><h2>Score history</h2><span class="small mut" id="chartKey"></span></div><div class="fig" id="chartFig"><svg id="chart" role="img" aria-label="IELTS overall scores over time against target lines"></svg></div><p class="empty" id="chartEmpty" style="text-align:center">No scores yet. Your first entry should be the diagnostic mock this weekend.</p></article>
+  <div class="g2">
+    <article class="card">
+      <h2 style="margin-bottom:12px">Add a score</h2>
+      <form id="scoreForm">
+        <div class="fields"><label>Date<input type="date" id="scDate" required></label><label>Type<select id="scType"><option value="mock">Mock or practice</option><option value="official">Official test</option></select></label></div>
+        <div class="fields" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))"><label>Listening<input type="number" id="scL" min="0" max="9" step="0.5" required></label><label>Reading<input type="number" id="scR" min="0" max="9" step="0.5" required></label><label>Writing<input type="number" id="scW" min="0" max="9" step="0.5" required></label><label>Speaking<input type="number" id="scS" min="0" max="9" step="0.5" required></label></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px"><button class="btn pri">Save score</button><span class="small mut" id="scPreview">Overall: –</span></div>
+      </form>
+    </article>
+    <article class="card"><h2>Gap to your target</h2><p class="small mut" id="gapNote" style="margin:4px 0 14px"></p><div class="gaps" id="gapBars"></div><p class="small" id="validity" style="margin-top:14px"></p></article>
+  </div>
+  <article class="card"><h2 style="margin-bottom:8px">All scores</h2><div class="scroll"><table class="stack" id="scoreTable"></table></div></article>
+  <article class="card"><h2>About the test</h2>
+    <div class="facts"><div><b>2 h 45 min</b>Listening 30, Reading 60, Writing 60, Speaking 11–14 minutes</div><div><b>40 + 40</b>questions in Listening and in Reading</div><div><b>2 tasks</b>Academic Writing: a visual-data report and an essay</div><div><b>±Rp3.6 m</b>IELTS on computer at IDP Indonesia; check the current price before booking</div></div>
+    <p class="src">Sources: <a href="https://takeielts.britishcouncil.org/take-ielts/test-format" target="_blank" rel="noopener">British Council test format</a> · <a href="https://ielts.idp.com/indonesia/english-tests/cambridge/cambridge-exam-fees" target="_blank" rel="noopener">IDP Indonesia fees</a></p>
+  </article>
+</section>
+
+<style>
+.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.route{position:relative;display:block;border:1px solid var(--bd);border-radius:10px;padding:14px;cursor:pointer;font-weight:400;font-size:15px}
+.route input{position:absolute;opacity:0;pointer-events:none}.route:has(input:checked){border-color:var(--br);box-shadow:0 0 0 1px var(--br);background:var(--brs)}
+.route b{display:block;margin-bottom:4px}
+.checks{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}.checks li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
+.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--sf2);color:var(--mut);border:1px solid var(--bd)}.ic.ok{background:var(--oks);color:var(--ok);border-color:transparent}.ic.bad{background:color-mix(in srgb,var(--da) 15%,var(--sf));color:var(--da);border-color:transparent}.ic.warn{background:var(--was);color:var(--wa);border-color:transparent}
+.docs select,.docs input{min-height:38px;padding:6px 10px;font-size:15px}.docs select{width:auto}.docs td:first-child b{display:block}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;font-size:14px}.steps li::before{content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brs);color:var(--br);font-weight:700;margin-bottom:6px}.steps b{display:block}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd)}
+@media(max-width:1000px){.steps{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.routes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="page" id="p-lpdp">
+  <div class="ph"><h1>LPDP</h1><p class="lead">The 2027 guide is not out yet, so this page follows the 2026 batch 2 rules. Re-check everything when LPDP publishes the 2027 guide.</p></div>
+  <article class="card">
+    <h2>Choose your route</h2>
+    <div class="routes">
+      <label class="route"><input type="radio" name="route" value="A" data-bind="profile.path"><b>Route A · LPDP batch 1, 2027</b><span id="routeA"></span></label>
+      <label class="route"><input type="radio" name="route" value="B" data-bind="profile.path"><b>Route B · LPDP batch 2, 2027</b><span id="routeB"></span></label>
+    </div>
+    <div class="fields" style="margin-top:12px;max-width:420px"><label>Or set your own target date <span class="mut">overrides the estimate</span><input type="date" data-bind="profile.customDate"></label></div>
+    <p class="src">2026 dates: <a href="https://journalarta.com/news/2026/11/07/beasiswa-lpdp-2027/" target="_blank" rel="noopener">Journal Arta (7 Nov 2026)</a>, <a href="https://dealls.com/pengembangan-karir/pendaftaran-beasiswa-lpdp" target="_blank" rel="noopener">Dealls</a>. As of 7 Nov 2026 LPDP had not announced 2027 dates.</p>
+  </article>
+  <div class="g2">
+    <article class="card">
+      <h2>Am I eligible?</h2>
+      <div class="fields" style="margin-top:12px">
+        <label>Date of birth<input type="date" data-bind="profile.birth"></label>
+        <label>Bachelor's GPA (of 4.00)<input type="number" min="0" max="4" step="0.01" data-bind="profile.ipk" placeholder="3.45"></label>
+        <label>Category<select data-bind="profile.cat"><option value="umum">General</option><option value="pns">Civil servant</option><option value="dosen">Permanent lecturer</option><option value="tni">TNI / POLRI</option></select></label>
+        <label>Scheme<select data-bind="profile.prog"><option value="stem">STEM Strategic Industries</option><option value="share">SHARE</option></select></label>
+      </div>
+      <label style="display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:500"><input type="checkbox" data-bind="profile.loa" style="width:22px;height:22px;min-height:0;accent-color:var(--br)"> I hold an unconditional LoA</label>
+      <ul class="checks" id="eligList"></ul>
+      <p class="src">Rules: <a href="https://blog.itera.ac.id/?p=5334" target="_blank" rel="noopener">ITERA (age limits)</a> · <a href="https://www.idp.com/indonesia/blog/minimum-toefl-pte-ielts-requirement-lpdp-scholarship/?lang=en" target="_blank" rel="noopener">IDP (score minimums)</a> · <a href="https://katadata.co.id/amp/finansial/makro/6a43848a0b476/pendaftaran-beasiswa-lpdp-tahap-ii-dibuka-80-untuk-stem-industri-strategis" target="_blank" rel="noopener">Katadata (batch 2 changes)</a></p>
+    </article>
+    <article class="card">
+      <h2>Key rules</h2>
+      <ul class="checks">
+        <li><span class="ic">1</span><span><b>English, master's abroad:</b> IELTS 6.5, TOEFL iBT 80 or PTE 58, issued within the last two years.</span></li>
+        <li><span class="ic">2</span><span><b>Unconditional LoA:</b> removes the English-certificate requirement (2026 batch 2) and, for qualifying STEM/SHARE applicants, the aptitude test (SBS).</span></li>
+        <li><span class="ic">3</span><span><b>Places:</b> about 80% for STEM and STEM-related fields, 20% for SHARE.</span></li>
+        <li><span class="ic">4</span><span><b>Obligation:</b> return and serve in Indonesia for twice your study period (2N).</span></li>
+      </ul>
+      <div class="tags"><span>Food</span><span>Energy</span><span>Defence</span><span>AI &amp; semiconductors</span><span>Health</span><span>Downstreaming</span><span>Maritime</span><span>Manufacturing &amp; materials</span><span>Creative industries</span></div>
+      <p class="src">STEM Strategic Industries fields, batch 2 2026.</p>
+    </article>
+  </div>
+  <article class="card"><div class="card-h"><div><h2>Document checklist</h2><p class="small mut">Set a status, and attach a file from Materials when it is ready.</p></div><span class="pill" id="docSum"></span></div><div class="scroll"><table class="stack docs" id="docTable"></table></div></article>
+  <article class="card"><h2>Selection stages</h2>
+    <ol class="steps"><li><b>Administration</b>Documents checked. Batch 2 2026: 3–27 Aug.</li><li><b>Aptitude test (SBS)</b>Online, 29 Sep–4 Oct 2026. Skipped with a qualifying LoA.</li><li><b>Interview</b>Motivation, study plan, contribution. 14 Oct–20 Nov 2026.</li><li><b>Final result</b>30 Nov 2026 (batch 2); 22 Jun 2026 (batch 1).</li><li><b>Study starts</b>From Jan 2027 (batch 2); from Jul 2026 (batch 1).</li></ol>
+    <p class="src">Source: <a href="https://journalarta.com/news/2026/11/07/beasiswa-lpdp-2027/" target="_blank" rel="noopener">Journal Arta</a> · <a href="https://dealls.com/pengembangan-karir/pendaftaran-beasiswa-lpdp" target="_blank" rel="noopener">Dealls</a></p>
+  </article>
+</section>
+
+<style>
+.imp dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:14px 0 0}.imp dt{font-size:13px;color:var(--mut)}.imp dd{margin:2px 0 0}
+@media(max-width:600px){.imp dl{grid-template-columns:minmax(0,1fr)}}
+.status-sel{min-height:38px;padding:6px 10px;font-size:14px;width:auto}
+</style>
+<section class="page" id="p-universities">
+  <div class="ph"><h1>Universities</h1><p class="lead">Imperial is your reference. Add other programmes you are considering, and the table compares each with your best score.</p></div>
+  <article class="card imp">
+    <div class="card-h" style="margin-bottom:0"><div><h2>Imperial College London</h2><p class="small mut">QS World University Rankings 2027: =2nd</p></div></div>
+    <dl>
+      <div><dt>English, standard level</dt><dd>IELTS 6.5 with 6.0 in each skill · TOEFL iBT 92 · PTE 62 · Duolingo 115</dd></div>
+      <div><dt>English, higher level</dt><dd>IELTS 7.0 with 6.5 in each skill · TOEFL iBT 100 · PTE 69 · Duolingo 125</dd></div>
+      <div><dt>Rules for IELTS</dt><dd>One sitting only (no one-skill retakes); valid 2 years and still valid when the course starts</dd></div>
+      <div><dt>Degree from Indonesia</dt><dd>S1 from a mainstream university with GPA 3.0/4 or better; some departments ask more</dd></div>
+      <div><dt>Application fee, 2027–28</dt><dd>£90 for taught master's; £125 for Business School MSc</dd></div>
+      <div><dt>Deadlines</dt><dd>Each department sets application rounds; see your course page</dd></div>
+      <div><dt>LPDP</dt><dd>Named programmes (e.g. MSc Artificial Intelligence, MSc Computing) were on the 2026 STEM list; 38 LPDP awardees studied at Imperial in 2025</dd></div>
+      <div><dt>Fees</dt><dd>International fees from £45,000 a year</dd></div>
+    </dl>
+    <p class="src">Business School courses need the higher level. Sources: <a href="https://www.imperial.ac.uk/study/apply/english-language" target="_blank" rel="noopener">English requirements</a> · <a href="https://www.imperial.ac.uk/study/apply/postgraduate-taught/application-process/entry-requirements/accepted-qualifications/" target="_blank" rel="noopener">accepted qualifications</a> · <a href="https://www.imperial.ac.uk/study/help-centre/postgraduate-admissions/how-do-i-apply-for-postgraduate-study.php" target="_blank" rel="noopener">how to apply</a> · <a href="https://www.topuniversities.com/universities/imperial-college-london" target="_blank" rel="noopener">QS</a> · <a href="https://goodstats.id/article/10-kampus-luar-negeri-jadi-tujuan-favorit-penerima-beasiswa-lpdp-2025-K7EmD" target="_blank" rel="noopener">GoodStats</a> · <a href="https://duniadosen.com/doktoral/beasiswa-doktoral-perbandingan-skemanya/perguruan-tinggi-luar-negeri-beasiswa-lpdp-tahap-2/" target="_blank" rel="noopener">LPDP list</a></p>
+  </article>
+  <div class="g2">
+    <article class="card">
+      <h2 style="margin-bottom:12px">Your Imperial application</h2>
+      <div class="fields">
+        <label>Programme<input data-bind="unis.imp.program" placeholder="e.g. MSc Artificial Intelligence" maxlength="80"></label>
+        <label>English level<select data-bind="unis.imp.level"><option value="std">Standard</option><option value="hi">Higher</option></select></label>
+        <label>Round deadline<input type="date" data-bind="unis.imp.deadline"></label>
+        <label>Status<select data-bind="unis.imp.status" id="impStatus"></select></label>
+      </div>
+      <label style="margin-top:12px">Course page link<input type="url" data-bind="unis.imp.link" placeholder="https://www.imperial.ac.uk/study/courses/…"></label>
+    </article>
+    <form class="card" id="uniForm">
+      <h2 style="margin-bottom:12px">Add another programme</h2>
+      <div class="fields">
+        <label>University<input id="uName" required maxlength="80"></label><label>Programme<input id="uProg" maxlength="80"></label>
+        <label>IELTS overall<input type="number" id="uO" min="4" max="9" step="0.5" required></label><label>Minimum per skill<input type="number" id="uM" min="0" max="9" step="0.5"></label>
+        <label>Deadline<input type="date" id="uD"></label><label>Link<input type="url" id="uL" placeholder="https://"></label>
+      </div>
+      <button class="btn pri" style="margin-top:14px">Add programme</button>
+    </form>
+  </div>
+  <article class="card"><h2>Comparison</h2><p class="small mut" id="cmpNote" style="margin:4px 0 8px"></p><div class="scroll"><table class="stack" id="cmpTable"></table></div></article>
+</section>
+
+<style>
+.gantt{display:grid;grid-template-columns:minmax(150px,250px) minmax(0,1fr);font-size:14px}
+.gantt .gh{position:relative;height:28px;border-bottom:1px solid var(--bd)}.gantt .gh span{position:absolute;top:4px;font-size:12px;color:var(--mut);transform:translateX(4px);white-space:nowrap}
+.gantt .gl{padding:8px 10px 8px 0;border-bottom:1px solid var(--bd);display:flex;gap:8px;align-items:center}.gantt .gl input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--ok)}
+.gantt .gl .t{flex:1;line-height:1.35}.gantt .gl.done .t{text-decoration:line-through;color:var(--mut)}
+.gantt .gt{position:relative;border-bottom:1px solid var(--bd);min-height:44px;background-image:var(--months)}
+.gantt .gb{position:absolute;top:13px;height:18px;border-radius:5px;min-width:8px}.gantt .gb.est{background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.4) 0 4px,transparent 4px 9px)}
+.gantt .td{position:absolute;top:0;bottom:0;width:2px;background:var(--da);z-index:2;pointer-events:none}
+.c-ielts{background:var(--br)}.c-lpdp{background:light-dark(#c08a2e,#d7a955)}.c-uni{background:light-dark(#3f8f8a,#6cc0ba)}.c-essay{background:light-dark(#b5675f,#dc948b)}.c-other{background:var(--mut)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin-top:12px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+@media(max-width:600px){.gantt{grid-template-columns:minmax(0,1fr)}.gantt .gh.l{display:none}.gantt .gl{border-bottom:0;padding-bottom:0}.gantt .gh span:nth-child(even){display:none}}
+</style>
+<section class="page" id="p-timeline">
+  <div class="ph"><h1>Timeline</h1><p class="lead">Every deadline on one line. Striped bars are estimates from the 2026 pattern, not announced dates. The red line is today.</p></div>
+  <article class="card">
+    <div class="card-h"><h2>Milestones</h2><button class="btn sm" data-act="tmpl" id="tmplBtn">Load template for my route</button></div>
+    <div class="scroll"><div class="gantt" id="gantt"></div></div>
+    <p class="legend"><span><i class="c-ielts"></i>IELTS</span><span><i class="c-lpdp"></i>LPDP</span><span><i class="c-uni"></i>University</span><span><i class="c-essay"></i>Essays</span><span><i class="c-other"></i>Other</span></p>
+  </article>
+  <form class="card" id="tForm"><h2 style="margin-bottom:12px">Add a milestone</h2>
+    <div class="fields"><label>Milestone<input id="tT" required maxlength="80" placeholder="e.g. Ask my lecturer for a reference"></label><label>Start<input type="date" id="tS" required></label><label>End <span class="mut">optional</span><input type="date" id="tE"></label><label>Category<select id="tC"><option value="ielts">IELTS</option><option value="lpdp">LPDP</option><option value="uni">University</option><option value="essay">Essays</option><option value="other">Other</option></select></label></div>
+    <button class="btn pri" style="margin-top:14px">Add milestone</button>
+  </form>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);font-weight:600;cursor:pointer;font-size:14px}.tabs button[aria-selected=true]{background:var(--brs);color:var(--br);border-color:var(--br)}
+.meter{height:8px;border-radius:999px;background:var(--sf2);border:1px solid var(--bd);position:relative;overflow:hidden;margin:10px 0 6px}.meter i{position:absolute;inset:0 auto 0 0;background:var(--br);border-radius:999px}.meter .zone{position:absolute;top:0;bottom:0;background:var(--oks)}
+.fb{display:grid;gap:12px;font-size:15px}.fb ul{margin:4px 0 0;padding-left:20px}.fb .sc{display:flex;flex-wrap:wrap;gap:6px}
+.rw{background:var(--sf2);border-radius:8px;padding:10px 12px;font-size:14px}.rw s{color:var(--da)}.rw ins{text-decoration:none;color:var(--ok);display:block;margin-top:4px}
+.qa{background:var(--brs);border-radius:10px;padding:14px 16px;font-size:17px;font-weight:600;line-height:1.4}
+.ilog{display:grid;gap:8px;margin-top:10px}.ilog details{border:1px solid var(--bd);border-radius:8px;padding:0 12px}.ilog summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px}
+</style>
+<section class="page" id="p-essays">
+  <div class="ph"><h1>Essays and interview</h1><p class="lead">Draft here, check the length against the brief, and ask Claude for a reviewer's reading.</p></div>
+  <div class="gmain">
+    <article class="card">
+      <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-act="etab" data-k="contrib">LPDP contribution essay</button><button role="tab" aria-selected="false" data-act="etab" data-k="ps">Imperial personal statement</button></div>
+      <div id="ePane-contrib">
+        <p class="small mut" style="margin-bottom:8px">LPDP 2026 batch 2 asked for a plan to return and contribute: 1,500–2,000 words. A simple outline: the problem you have seen, why this programme, what you will do after, how it can be measured, why you will come home.</p>
+        <textarea rows="16" data-bind="essays.contrib" placeholder="Start with a specific moment, not a mission statement."></textarea>
+        <div class="meter" id="mContrib"></div><p class="small" id="cContrib"></p>
+      </div>
+      <div id="ePane-ps" hidden>
+        <p class="small mut" style="margin-bottom:8px">Imperial asks why the course suits you and why Imperial. See <a href="https://imperial.ac.uk/study/apply/postgraduate-taught/application-process/personal-statement" target="_blank" rel="noopener">Imperial's personal statement guidance</a>.</p>
+        <label style="max-width:240px">Word limit from the course page<input type="number" min="0" max="5000" data-bind="essays.psLimit" placeholder="e.g. 800"></label>
+        <textarea rows="16" data-bind="essays.ps" style="margin-top:12px" placeholder="Why this course, why Imperial, why now, and the evidence that you can do it."></textarea>
+        <div class="meter" id="mPs"></div><p class="small" id="cPs"></p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn pri ai" data-act="essayFb">Ask Claude to review</button><span class="small mut noai">Claude review needs a Claude connection (see Settings &amp; data).</span></div>
+    </article>
+    <article class="card"><h2>Review</h2><div class="fb" id="essayFb" style="margin-top:12px"></div></article>
+  </div>
+  <article class="card">
+    <div class="card-h"><div><h2>Interview practice</h2><p class="small mut">The panel asks about motivation, study plan, contribution and commitment. Answer out loud first, then type the main points.</p></div></div>
+    <div class="fields" style="max-width:760px;align-items:end"><label>Theme<select id="iTheme"><option>Motivation and background</option><option>Study plan and choice of university</option><option>Contribution to Indonesia</option><option>Leadership and setbacks</option><option>Commitment to return</option><option>National issues in my field</option></select></label><label>Language<select data-bind="interview.lang"><option value="en">English</option><option value="id">Bahasa Indonesia</option></select></label><button class="btn pri" data-act="newQ">New question</button></div>
+    <div class="gmain" style="margin-top:16px">
+      <div><div class="qa" id="iQ">Press "New question" to begin.</div><textarea rows="7" id="iA" style="margin-top:12px" placeholder="Your answer, as you would say it."></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="btn pri ai" data-act="evalA">Score my answer</button><button class="btn" data-act="saveA">Save without scoring</button></div><div class="fb" id="iFb" style="margin-top:14px"></div></div>
+      <div><h3>Practice log</h3><div class="ilog" id="iLog"></div></div>
+    </div>
+  </article>
+</section>
+
+<style>
+.drop{border:2px dashed var(--bd);border-radius:12px;padding:20px;display:grid;gap:10px;justify-items:start;background:var(--sf)}.drop.over{border-color:var(--br);background:var(--brs)}
+.drop input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+.flist{display:grid;gap:12px}
+.file .fh{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.file .nm{flex:1 1 220px;font-weight:600;overflow-wrap:anywhere}.file select{width:auto;min-height:38px;padding:6px 10px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.fc{background:var(--sf2);border:1px solid var(--bd);border-radius:10px;padding:12px;font-size:14px;cursor:pointer;text-align:left;min-height:84px}.fc .a{display:none;color:var(--ok);margin-top:8px;font-weight:600}.fc.open .a{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:6px}.filters button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--bd);background:var(--sf);font-size:14px;cursor:pointer}.filters button[aria-pressed=true]{background:var(--brs);color:var(--br);border-color:var(--br)}
+</style>
+<section class="page" id="p-materials">
+  <div class="ph"><h1>Materials</h1><p class="lead">Keep LPDP guides, IELTS practice sets, essay drafts and screenshots in one place. PDFs, images and text files can be turned into a summary and flashcards.</p></div>
+  <div class="drop" id="drop">
+    <h2>Add material</h2><p class="small mut" id="dropMsg">PDF, image, Markdown, CSV or text, up to 32 MB each.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end"><label>Category<select data-bind="profile.uploadTag" id="upTag"></select></label><label class="btn pri" id="pickBtn">Choose files<input type="file" id="fileIn" multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.csv,.json,application/pdf,image/*,text/*"></label></div>
+    <div id="upProg" class="small"></div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><input id="fSearch" placeholder="Search materials" style="max-width:300px"><div class="filters" id="fFilters"></div></div>
+  <div class="flist" id="fList"></div>
+</section>
+
+<style>
+.res{list-style:none;margin:0;padding:0;display:grid;gap:0}.res li{padding:12px 0;border-top:1px solid var(--bd)}.res li:first-child{border-top:0}
+.res a{font-weight:600}.res p{font-size:14px;color:var(--mut);margin-top:2px}
+</style>
+<section class="page" id="p-resources">
+  <div class="ph"><h1>Resources</h1><p class="lead">Only official or academically established sources, checked on 10 December 2026. The study plan points to these.</p></div>
+  <div id="resList" class="stackc"></div>
+  <article class="card"><h2>What to avoid</h2><ul style="margin:8px 0 0;padding-left:20px"><li>Sites that sell "leaked" or "predicted" exam questions. IELTS questions are not published in advance.</li><li>Writing or Speaking "band calculators" that are not based on the official band descriptors.</li><li>Unofficial LPDP "insider" tips that contradict the official guidebook. When in doubt, the guidebook wins.</li></ul></article>
+</section>
+
+<section class="page" id="p-account">
+  <div class="ph"><h1>Settings and data</h1><p class="lead">Your name, time zone, Claude connection and backups.</p></div>
+  <article class="card"><h2 style="margin-bottom:12px">You</h2>
+    <div class="fields" style="max-width:520px"><label>Name<input data-bind="profile.name" maxlength="40"></label><label>Time zone<select data-bind="profile.tz"><option value="WIB">WIB (UTC+7)</option><option value="WITA">WITA (UTC+8)</option><option value="WIT">WIT (UTC+9)</option></select></label></div>
+  </article>
+  <article class="card"><h2>Where your data is saved</h2><p id="storeInfo" style="margin-top:8px"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px"><button class="btn" data-act="exportData">Export backup (.json)</button><label class="btn">Import backup<input type="file" id="importIn" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0"></label><button class="btn" data-act="resetAll" id="resetBtn">Reset all data</button></div>
+    <p class="small mut" style="margin-top:12px">Export a backup before switching browsers, devices or Claude accounts, then import it on the other side.</p>
+  </article>
+  <article class="card"><h2>Claude connection</h2><p id="aiInfo" style="margin-top:8px"></p>
+    <div id="keyBox" style="margin-top:12px;max-width:560px">
+      <label>Anthropic API key <span class="mut">saved only in this browser</span><input type="password" id="apiKey" autocomplete="off" placeholder="sk-ant-…"></label>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px"><button class="btn pri" data-act="saveKey">Connect</button><button class="btn" data-act="clearKey">Disconnect</button></div>
+      <p class="small mut" style="margin-top:10px">Create a key at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>. API use is billed by Anthropic separately from a Claude subscription. Only use a key on your own device.</p>
+    </div>
+  </article>
+  <article class="card"><h2>Using this page outside Claude, or with another Claude account</h2>
+    <ul style="margin:8px 0 0;padding-left:20px"><li><b>Another Claude account:</b> share this page from Claude's Share menu. Each account that opens it gets its own private progress. An account that can only view saves progress in its own browser.</li><li><b>No Claude at all:</b> the same page works as a single .html file in any browser, or on a free host such as Netlify Drop or GitHub Pages. Progress is saved in that browser; use Export and Import to move it.</li></ul>
+  </article>
+</section>
+
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const parseD=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const today=()=>ymd(new Date());
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
+const fmtD=(s,y=true)=>s?parseD(s).toLocaleDateString('en-GB',Object.assign({day:'numeric',month:'short'},y?{year:'numeric'}:{})):'–';
+const dayName=(s,long)=>parseD(s).toLocaleDateString('en-GB',{weekday:long?'long':'short'});
+const monday=s=>{const d=parseD(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return ymd(d)};
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const words=t=>(t||'').trim().split(/\s+/).filter(Boolean).length;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const hm=m=>m>=60?(Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':'')):m+' min';
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+
+const SK={L:'Listening',R:'Reading',W:'Writing',S:'Speaking',V:'Vocabulary',T:'Timed test',X:'Review',E:'LPDP & Imperial writing',I:'Interview',A:'Admin',M:'Mixed'};
+const LEVELS={lpdp:{label:'LPDP minimum',o:6.5,m:0},std:{label:'Imperial standard',o:6.5,m:6},hi:{label:'Imperial higher',o:7,m:6.5}};
+const ROUTES={A:{open:'2027-01-22',close:'2027-02-23',sub:['2027-05-04','2027-06-12'],res:'2027-06-22'},B:{open:'2027-06-30',close:'2027-07-31',sub:['2027-10-14','2027-11-20'],res:'2027-11-30'}};
+const AGE={umum:['general',35],pns:['civil servant',37],dosen:['permanent lecturer',42],tni:['TNI/POLRI',40]};
+const STATUS=[['riset','Researching'],['siap','Preparing'],['kirim','Submitted'],['kond','Conditional offer'],['unc','Unconditional offer'],['tolak','Unsuccessful']];
+const SPROG={riset:.2,siap:.4,kirim:.7,kond:.85,unc:1,tolak:0};
+const TZ={WIB:['Asia/Jakarta',7],WITA:['Asia/Makassar',8],WIT:['Asia/Jayapura',9]};
+const TAGS=['IELTS Listening','IELTS Reading','IELTS Writing','IELTS Speaking','LPDP guide','LPDP essay','Interview','Documents','University','Other'];
+const URL_={
+ sample:'https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test',
+ bcTests:'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests',
+ bcRead:'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading/academic',
+ ready:'https://takeielts.britishcouncil.org/prepare/ielts-ready',
+ wbd:'https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-writing-band-descriptors.pdf',
+ sbd:'https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-band-descriptors.pdf',
+ awl:'https://www.wgtn.ac.nz/lals/resources/academicwordlist/sublists',
+ le:'https://learnenglish.britishcouncil.org/',
+ ps:'https://imperial.ac.uk/study/apply/postgraduate-taught/application-process/personal-statement',
+ lpdp:'https://lpdp.kemenkeu.go.id'
+};
+const RLINK={L:['IELTS.org sample Listening',URL_.sample],R:['British Council Reading practice',URL_.bcRead],W:['Writing band descriptors',URL_.wbd],S:['Speaking band descriptors',URL_.sbd],V:['Academic Word List',URL_.awl],T:['British Council practice tests',URL_.bcTests],X:['Band descriptors',URL_.wbd],E:['Imperial personal statement guide',URL_.ps]};
+const RES=[
+ ['Official IELTS practice (free)',[
+  ['IELTS.org: official Academic sample tests',URL_.sample,'Sample tasks for all four skills with answer keys, from the test owners. Use them in weekday Listening and Reading sessions.','Official'],
+  ['British Council: free IELTS practice tests',URL_.bcTests,'Practice tests built from real past-paper questions, in the computer-test interface. Use them for the weekend timed sections.','Official'],
+  ['British Council: IELTS Ready',URL_.ready,'Free sign-up includes a 50-minute mini mock with an estimated band and two full mock tests. IELTS Ready Premium (40 scored tests) is free if you book your test with the British Council.','Official'],
+  ['IDP: free IELTS Masterclass (Indonesia)','https://ielts.idp.com/indonesia/prepare/masterclass/en-gb','A free 90-minute webinar by IELTS experts on common mistakes in each part of the test. Good for week 1.','Official']]],
+ ['How you are scored',[
+  ['IELTS Writing band descriptors (updated May 2023)',URL_.wbd,'The exact criteria examiners use: task achievement or response, coherence and cohesion, vocabulary, grammar. Grade every essay against them.','Official'],
+  ['IELTS Speaking band descriptors',URL_.sbd,'Fluency and coherence, vocabulary, grammar, pronunciation. Use them when you listen back to your recordings.','Official'],
+  ['IELTS Speaking key assessment criteria','https://ielts.org/cdn/ielts-downloadable-assets/ielts-guidance-and-support/ielts-guides/ielts-speaking-key-assessment-criteria.pdf','A plain explanation of what each Speaking criterion means.','Official']]],
+ ['Books worth buying',[
+  ['Cambridge IELTS 20 Academic (2025)','https://shop.cambridge.org/english/product/2700250101','Four authentic past papers with answers and audio. The most realistic full tests for checkpoints.','Official · paid'],
+  ['Cambridge IELTS 21 Academic (July 2026)','https://www.cambridge.org/9781009826723','The newest volume of authentic papers.','Official · paid'],
+  ['The Official Cambridge Guide to IELTS (2025)','https://shop.cambridge.org/english/product/2700253333','Strategies for every question type plus eight official tests.','Official · paid']]],
+ ['Vocabulary and grammar',[
+  ['Academic Word List, Victoria University of Wellington',URL_.awl,'570 word families common in academic texts, in ten sublists by frequency. The plan uses it for the daily vocabulary block.','Academic'],
+  ['British Council LearnEnglish',URL_.le,'Free grammar, vocabulary, listening and reading by level. B2 and C1 material suits a 6.5–7.0 target. No account needed.','Official']]],
+ ['LPDP',[
+  ['LPDP official site',URL_.lpdp,'Announcements, programme pages and guidebooks. Check here first for 2027 dates.','Official'],
+  ['LPDP help centre: 2026 registration guidebook','https://bantuan.lpdp.kemenkeu.go.id/kb/articles/pdf/buku-panduan-pendaftaran-beasiswa-lembaga-pengelola-dana-pendidikan-lpdp-tahun-2024','The official 2026 registration guide (the web address says 2024; the document is the 2026 edition). Replace it with the 2027 guide when published.','Official'],
+  ['LPDP registration portal','https://beasiswalpdp-terintegrasi.kemenkeu.go.id','Where you create your account and submit when registration opens.','Official']]],
+ ['Imperial College London',[
+  ['How to write your personal statement (postgraduate taught)',URL_.ps,'What Imperial wants to read, how long it should be, and how to make it stand out.','Official'],
+  ['English language requirements','https://www.imperial.ac.uk/study/apply/english-language','Standard and higher levels for IELTS, TOEFL, PTE and Duolingo.','Official']]]
+];
+const LDOCS=[['ktp','Identity card (KTP)','Proof of Indonesian citizenship.'],['ijazah','Bachelor’s certificate (S1/D4)','Foreign graduates also need equivalency and GPA conversion.'],['transkrip','Academic transcript','GPA of at least 3.00 for the general master’s category.'],['bahasa','English certificate','IELTS 6.5 / TOEFL iBT 80 / PTE 58, issued within two years. Waived with an unconditional LoA (2026 batch 2).'],['loa','Unconditional LoA (optional)','Waives the English certificate and, for qualifying applicants, the SBS test.'],['esai','Contribution and return essay','1,500–2,000 words in 2026 batch 2.'],['profil','Structured profile','Achievements, publications and organisations, entered in the portal.'],['rekom','Recommendation letter (optional)','Optional for STEM and SHARE; signed within one year before the registration month.'],['sehat','Health and drug-free certificate','Listed by some guides; confirm in the 2027 guide before paying for one.']];
+const QBANK={'Motivation and background':['Tell us about yourself and why you are applying for LPDP.','What moment made you decide to pursue a master’s degree?'],'Study plan and choice of university':['Why this programme, and why Imperial rather than a university in Indonesia?','Walk us through your study plan for the first two terms.'],'Contribution to Indonesia':['What concrete contribution will you make within five years of graduating?','How will we know, in numbers, that your contribution worked?'],'Leadership and setbacks':['Describe the hardest leadership situation you have faced and what you changed afterwards.','What is your biggest failure, and what did it teach you?'],'Commitment to return':['What guarantees that you will return and serve in Indonesia?','If you receive a job offer in London after graduating, what will you do?'],'National issues in my field':['Which national issue in your field needs attention most urgently, and why?','How does your field support Indonesia’s strategic industries?']};
+
+/* plan templates: [skill, text, weight, fixedMinutes] */
+const PHN={diag:'Diagnose',fond:'Foundations',int:'Intensive',sim:'Mock tests'};
+const WEAKDRILL={L:'Weak-skill drill: one Listening Part 3 or 4 section, then check every answer',R:'Weak-skill drill: one Reading set of matching headings or True/False/Not Given',W:'Weak-skill drill: rewrite one paragraph of your last essay for clarity and linking',S:'Weak-skill drill: two Part 2 cue cards, one minute of notes each, recorded'};
+const WEEKDAY={
+ 1:{f:'Listening',b:[['V','Vocabulary: 10 words from the Academic Word List; say each in a sentence',.15],['L','Listening: one or two sections of an official practice test, timed',.6],['X','Check answers and note why each wrong answer was wrong',.25]],q:['L','One Listening section, then check the answers']},
+ 2:{f:'Writing Task 2',b:[['W','Plan a Task 2 essay: your position, two main ideas, an example for each',.2],['W','Write it (250+ words) without a dictionary',.6],['X','Check it against the Writing band descriptors; improve three sentences',.2]],q:['W','Outline two Task 2 questions (no full essay)']},
+ 3:{f:'Reading',b:[['V','Vocabulary: review yesterday’s words and add 10 new ones',.15],['R','Reading: one Academic passage in 20 minutes; a second if there is time',.6],['X','Check answers and note the question types you miss',.25]],q:['R','One Reading passage, True/False/Not Given questions only']},
+ 4:{f:'Speaking',b:[['V','Vocabulary: 10 words for today’s Speaking topic',.15],['S','Speaking: record Part 1 (five questions), Part 2 (two minutes) and Part 3 (three questions)',.5],['X','Listen back; redo the three weakest answers',.35]],q:['S','One Part 2 cue card, recorded twice']},
+ 5:{f:'Writing Task 1 + weak skill',b:[['W','Writing Task 1: one chart or process report in 20 minutes',.45],['*','',.4],['X','Write a short note on what you learned this week',.15]],q:['W','Write only the overview sentence for two Task 1 charts']}
+};
+const WEEKEND={
+ diag:{6:{f:'Diagnostic mock, part 1',b:[['T','Listening test then Reading test, timed, in one sitting (about 90 minutes)',0,90],['X','Mark both and save the scores under IELTS scores',.6],['V','Start your vocabulary list from the words you did not know',.4]]},
+       0:{f:'Diagnostic mock, part 2',b:[['T','Writing test: Task 1 and Task 2 in 60 minutes',0,60],['S','Record a full Speaking self-test (11–14 minutes)',0,15],['E','LPDP: write a one-page outline of your contribution essay',.6],['A','Book your official test date and set your weakest skill in the plan',.4]]}},
+ fond:{6:{f:'Long practice',b:[['L','Listening: two sections; shadow the transcript for 10 minutes',.3],['R','Reading: two passages, 20 minutes each',.4],['X','Go through your error log',.15],['V','Vocabulary: one Academic Word List sublist',.15]]},
+       0:{f:'Writing, speaking and LPDP',b:[['W','One full Task 2 essay, then rewrite the weakest paragraph',.35],['S','Three Part 2 cue cards, recorded',.15],['E','LPDP essay or Imperial personal statement: draft about 300 words',.3],['A','Weekly review: what improved, what to change next week',.2]]}},
+ int:{6:{f:'Full timed sections',b:[['T','Full Listening test and full Reading test, timed',0,90],['X','Analyse errors by question type',.65],['V','Vocabulary review',.35]]},
+      0:{f:'Timed writing and LPDP',b:[['T','Timed Writing: Task 1 and Task 2 in 60 minutes',0,60],['S','Speaking mock with a friend, or recorded',.2],['E','LPDP and Imperial writing: revise one section',.5],['A','Weekly review and plan',.3]]}},
+ sim:{6:{f:'Mock test, part 1',b:[['T','Listening and Reading in official order, no breaks (90 minutes)',0,90],['X','Mark both and save the scores',1]]},
+      0:{f:'Mock test, part 2',b:[['T','Writing Task 1 and Task 2 (60 minutes)',0,60],['S','Speaking: record a full 11–14 minute test',0,15],['X','Review the whole mock and log the overall score',.6],['E','LPDP documents and essay',.4]]}}
+};
+const KEYTASK={diag:'Finish the diagnostic mock across Saturday and Sunday',fond:'Write one full Task 2 essay and grade it',int:'One full timed Listening test and one full Reading test',sim:'One complete mock test across the weekend'};
+
+const DEF={profile:{name:'Gian',path:'B',customDate:'',testDate:'',weak:'W',level:'std',birth:'',ipk:'',cat:'umum',prog:'stem',loa:false,uploadTag:'IELTS Writing',wd:60,we:150,wdTime:'19:30',weTime:'09:00',tz:'WIB',start:''},ielts:{scores:[],sessions:[]},plan:{start:'',done:{}},lpdp:{docs:{}},unis:{imp:{program:'',level:'std',deadline:'',status:'riset',link:''},list:[]},timeline:{items:[]},essays:{contrib:'',ps:'',psLimit:'',fb:{}},interview:{lang:'en',log:[]}};
+const DOCS=Object.keys(DEF);
+const S=clone(DEF);
+let FILES=[];
+const ST={mode:'init',inClaude:false,db:null,id:null,assets:null,sample:null,downloads:null,loaded:{},dirty:{},timers:{},writing:{},again:{}};
+const LS='lpdp-planner-v2',LSF='lpdp-planner-files',LSK='lpdp-planner-key',LST='lpdp-planner-timer';
+const merge=(d,o)=>{const r=clone(d);for(const k in o){if(o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])&&r[k]&&typeof r[k]==='object'&&!Array.isArray(r[k]))r[k]=Object.assign(r[k],clone(o[k]));else r[k]=clone(o[k])}return r};
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}};
+
+/* ---------- storage ---------- */
+function setStatus(k){const m={connecting:['','Connecting…'],saved:['saved','Saved to your Claude account'],saving:['saving','Saving…'],local:['saved','Saved in this browser'],err:['err','Could not save — retrying'],slow:['err','Storage is slow to answer'],full:['err','Storage full']}[k]||['',''];const el=$('#status');el.className='pill '+m[0];el.querySelector('span').textContent=m[1];el.title=m[1];renderStore()}
+function norm(){const N=v=>{const n=Number(v);return isFinite(n)?n:0};S.ielts.scores=(S.ielts.scores||[]).filter(x=>x&&isDate(x.date)).map(x=>({id:String(x.id||uid()),date:x.date,type:x.type==='official'?'official':'mock',l:N(x.l),r:N(x.r),w:N(x.w),s:N(x.s),o:N(x.o)}));S.ielts.sessions=(S.ielts.sessions||[]).filter(x=>x&&isDate(x.date)).map(x=>Object.assign({},x,{mins:N(x.mins)}));S.timeline.items=(S.timeline.items||[]).filter(x=>x&&isDate(x.s)&&isDate(x.e));S.unis.list=(S.unis.list||[]).filter(Boolean);S.interview.log=(S.interview.log||[]).filter(Boolean);if(!S.plan.done||typeof S.plan.done!=='object')S.plan.done={};S.profile.wd=clamp(+S.profile.wd||60,15,60);S.profile.we=clamp(+S.profile.we||150,120,180)}
+function lsSave(){lsSet(LS,JSON.stringify(S))}
+function lsLoad(){const t=lsGet(LS)||lsGet('lpdp-lab-v1');if(!t)return;try{const o=JSON.parse(t);for(const k of DOCS)if(o&&o[k])S[k]=merge(DEF[k],o[k])}catch(e){}}
+const dpath=n=>'data/users/'+ST.id+'/'+n;
+const fcol=()=>ST.db.collection('data/users/'+ST.id+'/meta/files');
+function save(n){lsSave();if(ST.mode!=='cloud'){ST.dirty[n]=true;if(ST.mode==='local')setStatus('local');return}setStatus('saving');clearTimeout(ST.timers[n]);ST.timers[n]=setTimeout(()=>flush(n),700)}
+async function flush(n,retry){
+ if(ST.mode!=='cloud')return;
+ if(ST.writing[n]){ST.again[n]=true;return}
+ ST.writing[n]=true;
+ try{await ST.db.doc(dpath(n)).set(clone(S[n]));setStatus('saved')}
+ catch(e){const c=e&&e.code;if(c==='quota_exceeded')setStatus('full');else if(c==='invalid_argument'||c==='not_granted'||c==='revoked'){ST.mode='local';setStatus('local');toast('This account can only view the shared copy, so progress is saved in this browser.')}else{setStatus('err');if(!retry)setTimeout(()=>flush(n,true),1500+Math.random()*1500)}}
+ finally{ST.writing[n]=false;if(ST.again[n]){ST.again[n]=false;flush(n)}}
+}
+async function initCloud(){
+ const use=(window.claude&&typeof window.claude.use==='function')?(n=>window.claude.use(n)):null;
+ if(!use){ST.mode='local';setStatus('local');renderFiles();renderAI();return}
+ ST.inClaude=true;
+ use('assets').then(a=>{ST.assets=a||null;renderFiles()}).catch(()=>{});
+ use('sample').then(s=>{ST.sample=s||null;renderAI()}).catch(()=>{});
+ use('downloads').then(d=>{ST.downloads=d||null}).catch(()=>{});
+ setStatus('connecting');
+ let db=null,user=null,id=null;
+ try{[db,user]=await Promise.all([use('db'),use('user')])}catch(e){}
+ if(db&&user){try{id=await user.id()}catch(e){}}
+ if(!db||!id){ST.mode='local';setStatus('local');renderFiles();return}
+ ST.db=db;ST.id=id;
+ const slow=setTimeout(()=>setStatus('slow'),10000);
+ try{
+  const snaps=await Promise.all(DOCS.map(n=>db.doc(dpath(n)).get()));
+  const toWrite=[];
+  snaps.forEach((sn,i)=>{const n=DOCS[i];if(sn.exists){if(ST.dirty[n])toWrite.push(n);else S[n]=merge(DEF[n],sn.data()||{})}else if(!sn.metadata.fromCache&&JSON.stringify(S[n])!==JSON.stringify(DEF[n]))toWrite.push(n);ST.loaded[n]=true});
+  try{const fs=await fcol().get();FILES=fs.docs.map(d=>Object.assign({id:d.id},clone(d.data()||{}))).concat(localFiles())}catch(e){}
+  clearTimeout(slow);ST.mode='cloud';norm();setStatus('saved');lsSave();fillInputs();renderAll();
+  for(const n of toWrite)flush(n);
+ }catch(e){clearTimeout(slow);ST.mode='local';setStatus('local');renderFiles()}
+}
+
+/* local files (IndexedDB) */
+const IDB={d:null,open(){return this.d?Promise.resolve(this.d):new Promise((ok,no)=>{try{const r=indexedDB.open('lpdp-planner-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('b');r.onsuccess=()=>{this.d=r.result;ok(r.result)};r.onerror=()=>no(r.error)}catch(e){no(e)}})},
+ async tx(mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction('b',mode),s=t.objectStore('b'),r=fn(s);t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})},
+ put(k,v){return this.tx('readwrite',s=>s.put(v,k))},get(k){return this.tx('readonly',s=>s.get(k))},del(k){return this.tx('readwrite',s=>s.delete(k))}};
+function localFiles(){try{return (JSON.parse(lsGet(LSF)||'[]')||[]).filter(f=>f&&f.id).map(f=>Object.assign(f,{local:true}))}catch(e){return []}}
+function saveLocalFiles(){lsSet(LSF,JSON.stringify(FILES.filter(f=>f.local)))}
+
+/* ---------- binding ---------- */
+function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
+function setP(p,v){const a=p.split('.');let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+function fillInputs(){for(const el of $$('[data-bind]')){const v=getP(el.dataset.bind);if(el.type==='checkbox')el.checked=!!v;else if(el.type==='radio')el.checked=(v===el.value);else el.value=v??''}}
+function onBind(el){
+ const p=el.dataset.bind;let v;
+ if(el.type==='checkbox')v=el.checked;else if(el.type==='radio'){if(!el.checked)return;v=el.value}else if(el.type==='number'||el.hasAttribute('data-num'))v=el.value===''?'':Number(el.value);else v=el.value;
+ setP(p,v);save(p.split('.')[0]);
+ if(p.startsWith('essays.'))renderEssayMeters();else if(p==='interview.lang'||p==='profile.uploadTag'){}else refresh();
+}
+
+/* ---------- derived ---------- */
+function band(l,r,w,s){const a=(l+r+w+s)/4,f=Math.floor(a),x=a-f;return x<.25?f:x<.75?f+.5:f+1}
+const lvl=()=>LEVELS[S.profile.level]||LEVELS.std;
+const sorted=()=>[...S.ielts.scores].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+function best(type){const a=S.ielts.scores.filter(s=>!type||s.type===type);return a.length?a.reduce((m,s)=>s.o>m.o?s:m):null}
+function latest(){const a=sorted();return a.length?a[a.length-1]:null}
+const meets=(s,L)=>s&&s.o>=L.o&&['l','r','w','s'].every(k=>s[k]>=L.m);
+function targetDate(){return isDate(S.profile.customDate)?S.profile.customDate:(ROUTES[S.profile.path]||ROUTES.B).open}
+const targetYear=()=>parseD(targetDate()).getFullYear();
+const minsOn=d=>S.ielts.sessions.filter(s=>s.date===d).reduce((t,s)=>t+(+s.mins||0),0);
+function streak(){let d=today();if(minsOn(d)<15)d=addDays(d,-1);let n=0;while(minsOn(d)>=15){n++;d=addDays(d,-1)}return n}
+function docStats(){let r=0,p=0;for(const [id] of LDOCS){const st=(S.lpdp.docs[id]||{}).st;if(st==='done')r++;else if(st==='doing')p++}return {r,p,n:LDOCS.length}}
+function readiness(){const L=lvl(),b=best();let ie=0;if(b)ie=meets(b,L)?1:clamp((b.o-4)/(L.o-4),0,.95);const ds=docStats(),dc=(ds.r+ds.p*.5)/ds.n,es=Math.min(1,words(S.essays.contrib)/1500),un=SPROG[S.unis.imp.status]??.2;return {pct:Math.round(35*ie+35*dc+15*es+15*un),ie,dc,es,un}}
+
+/* ---------- plan engine ---------- */
+function planModel(){
+ const t=today(),start=isDate(S.plan.start)?S.plan.start:monday(t);
+ const hasTest=isDate(S.profile.testDate)&&S.profile.testDate>start;
+ const end=hasTest?S.profile.testDate:addDays(start,83);
+ const n=clamp(Math.ceil((diff(start,end)+1)/7),1,40);
+ const ph=[];if(n===1)ph.push('sim');else{ph.push('diag');const rest=n-1,sim=Math.max(1,Math.round(rest*.2)),it=rest>=3?Math.max(1,Math.round(rest*.35)):0,fo=Math.max(0,rest-sim-it);for(let i=0;i<fo;i++)ph.push('fond');for(let i=0;i<it;i++)ph.push('int');for(let i=0;i<sim;i++)ph.push('sim')}
+ const cps=[];for(let w=4;w<n;w+=4)cps.push(addDays(start,w*7-2));
+ return {start,end,n,ph,hasTest,cps,cur:clamp(Math.floor(diff(start,t)/7),0,n-1)};
+}
+const phaseOf=(m,d)=>{const i=Math.floor(diff(m.start,d)/7);return m.ph[clamp(i,0,m.n-1)]};
+function alloc(list,total){
+ const fixed=list.reduce((a,x)=>a+(x[3]||0),0),rest=Math.max(0,total-fixed),ws=list.filter(x=>!x[3]).reduce((a,x)=>a+x[2],0)||1;
+ const out=list.map(x=>({s:x[0],t:x[1],m:x[3]?x[3]:Math.max(5,Math.round(rest*x[2]/ws/5)*5)}));
+ let li=-1;list.forEach((x,i)=>{if(!x[3])li=i});
+ if(li>=0){const sum=out.reduce((a,x)=>a+x.m,0);out[li].m=Math.max(5,out[li].m+(total-sum))}
+ return out;
+}
+function dayPlan(date,m){
+ m=m||planModel();const dow=parseD(date).getDay(),we=dow===0||dow===6;
+ let total=we?clamp(+S.profile.we||150,120,180):clamp(+S.profile.wd||60,15,60);
+ const test=S.profile.testDate,mk=(o)=>Object.assign({date,dow,we,phase:phaseOf(m,date),total:0,blocks:[],quick:null,note:''},o);
+ if(isDate(test)){const dl=diff(date,test);
+  if(dl===0)return mk({focus:'Test day',note:'No study today. Bring the passport or ID you registered with, and arrive early.'});
+  if(dl<0)return mk({focus:'Plan finished',note:'Log your official score under IELTS scores, then choose a new test date if you need one.'});
+  if(dl===1){return mk({focus:'Rest before the test',total:15,blocks:[{s:'A',t:'Check ID, test centre route and start time; sleep early',m:15}]})}
+  if(dl<=6){total=Math.min(total,30);return mk({focus:'Test week: keep it light',total,blocks:alloc([['X','Read through your error log; no new material',.5],['V','Vocabulary review only',.5]],total),quick:{s:'V',t:'Ten minutes of vocabulary review',m:15}})}
+ }
+ const ph=phaseOf(m,date);let tpl;const cpDay=we&&(m.cps.includes(date)||m.cps.includes(addDays(date,-1)));
+ if(we)tpl=cpDay?{f:'Checkpoint '+WEEKEND.sim[dow].f.toLowerCase(),b:WEEKEND.sim[dow].b}:WEEKEND[ph][dow];else tpl=WEEKDAY[dow];
+ let list=tpl.b.map(x=>x[0]==='*'?[S.profile.weak,WEAKDRILL[S.profile.weak]||WEAKDRILL.W,x[2]]:x);
+ const quick=tpl.q?{s:tpl.q[0],t:tpl.q[1],m:15}:{s:'V',t:'Vocabulary: 10 Academic Word List words',m:15};
+ let blocks=total<=20?[{s:quick.s,t:quick.t,m:total}]:alloc(list,total);
+ return mk({focus:tpl.f,total,blocks,quick:total<=20?null:quick});
+}
+const bkey=(d,i)=>d+'|'+i;
+function dayDone(dp){const mins=minsOn(dp.date);const q=!!S.plan.done[bkey(dp.date,'q')];const all=dp.blocks.length&&dp.blocks.every((b,i)=>S.plan.done[bkey(dp.date,i)]);return {mins,q,all,full:all||(dp.total&&mins>=dp.total*.8),counts:q||mins>=15}}
+function toggleBlock(date,i,on){
+ const dp=dayPlan(date),k=bkey(date,i),b=i==='q'?dp.quick:dp.blocks[i];if(!b)return;
+ if(!S.plan.start)S.plan.start=planModel().start;
+ if(on){S.plan.done[k]=true;if(!S.ielts.sessions.some(s=>s.task===k))S.ielts.sessions.push({id:uid(),date,skill:b.s,mins:b.m,note:b.t.slice(0,140),task:k})}
+ else{delete S.plan.done[k];S.ielts.sessions=S.ielts.sessions.filter(s=>s.task!==k)}
+ save('plan');save('ielts');refresh();
+ if(on){const dd=dayDone(dp);if(dd.all||i==='q')toast(i==='q'?'Busy-day version done. It still counts.':'Session complete. Well done, '+(S.profile.name||'Gian')+'.')}
+}
+function checkpoints(m){
+ const L=lvl(),pts=m.cps.slice();pts.push(m.hasTest?m.end:addDays(m.start,m.n*7-1));
+ const first=sorted()[0],base=S.profile.start!==''&&S.profile.start!=null?+S.profile.start:(first?first.o:null);
+ return pts.map((d,k)=>{const fin=k===pts.length-1,aim=fin?L.o:(base==null?null:Math.max(base,Math.round((base+(L.o-base)*(k+1)/pts.length)*2)/2));const near=S.ielts.scores.filter(s=>Math.abs(diff(d,s.date))<=10);const got=near.length?near.reduce((a,s)=>s.o>a.o?s:a):null;return {d,aim,fin,got}});
+}
+
+/* ---------- calendar ---------- */
+function tzInfo(){return TZ[S.profile.tz]||TZ.WIB}
+function localStamp(date,time,addMin){const [h,mi]=(time||'19:30').split(':').map(Number);const d=parseD(date);d.setHours(h||0,(mi||0)+(addMin||0),0,0);return d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'T'+p2(d.getHours())+p2(d.getMinutes())+'00'}
+function utcStamp(date,time,addMin){const [h,mi]=(time||'19:30').split(':').map(Number),[y,mo,da]=date.split('-').map(Number),off=tzInfo()[1];const t=new Date(Date.UTC(y,mo-1,da,(h||0)-off,(mi||0)+(addMin||0)));return t.getUTCFullYear()+p2(t.getUTCMonth()+1)+p2(t.getUTCDate())+'T'+p2(t.getUTCHours())+p2(t.getUTCMinutes())+'00Z'}
+function dayText(dp){return dp.blocks.map(b=>'• '+b.m+' min: '+b.t).join('\n')+(dp.quick?'\n\nBusy day? 15-minute version: '+dp.quick.t:'')+(dp.note?'\n'+dp.note:'')}
+function gcal(title,date,time,mins,details,recur){const q=new URLSearchParams({action:'TEMPLATE',text:title,dates:localStamp(date,time)+'/'+localStamp(date,time,mins),ctz:tzInfo()[0],details});if(recur)q.set('recur',recur);return 'https://calendar.google.com/calendar/render?'+q.toString()}
+function nextDow(from,dows){let d=from;for(let i=0;i<8;i++){if(dows.includes(parseD(d).getDay()))return d;d=addDays(d,1)}return from}
+const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const fold=l=>{let o='';while(l.length>74){o+=l.slice(0,74)+'\r\n ';l=l.slice(74)}return o+l};
+function buildIcs(days){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Study planner//LPDP IELTS//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:IELTS & LPDP study'];const now=new Date(),st=now.getUTCFullYear()+p2(now.getUTCMonth()+1)+p2(now.getUTCDate())+'T'+p2(now.getUTCHours())+p2(now.getUTCMinutes())+'00Z';
+ for(const dp of days){if(!dp.total)continue;const tm=dp.we?S.profile.weTime:S.profile.wdTime;L.push('BEGIN:VEVENT','UID:'+dp.date+'-study@lpdp-planner','DTSTAMP:'+st,'DTSTART:'+utcStamp(dp.date,tm),'DTEND:'+utcStamp(dp.date,tm,dp.total),'SUMMARY:'+icsEsc('IELTS study: '+dp.focus+' ('+hm(dp.total)+')'),'DESCRIPTION:'+icsEsc(dayText(dp)),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:Study session','END:VALARM','END:VEVENT')}
+ L.push('END:VCALENDAR');return L.map(fold).join('\r\n')}
+async function saveFile(name,text){
+ if(ST.downloads){try{await ST.downloads.save({filename:name,data:text});toast('Saved '+name)}catch(e){toast(e&&e.code==='declined'?'Download cancelled.':'The file could not be saved here.')}return}
+ if(ST.inClaude){toast('Downloads are not available in this view.');return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:name.endsWith('.ics')?'text/calendar':'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Downloaded '+name);
+}
+
+/* ---------- render: shell & today ---------- */
+function renderShell(){const n=S.profile.name||'Gian';$('#brandName').textContent=n+"'s study planner";$('#logoL').textContent=(n[0]||'G').toUpperCase();document.title=n+"'s study planner"}
+function renderToday(){
+ const t=today(),m=planModel(),dp=dayPlan(t,m),dd=dayDone(dp),h=new Date().getHours(),n=S.profile.name||'Gian';
+ $('#hello').textContent=(h<11?'Good morning':h<15?'Good afternoon':h<18?'Good afternoon':'Good evening')+', '+n;
+ $('#todaySub').textContent=`${dayName(t,true)}, ${fmtD(t)} · Week ${m.cur+1} of ${m.n} · ${PHN[dp.phase]} phase`;
+ $('#sessTitle').textContent="Today's session: "+dp.focus;
+ const tm=dp.we?S.profile.weTime:S.profile.wdTime;
+ $('#sessMeta').textContent=dp.total?`${hm(dp.total)} planned · starts ${tm||'any time'}`:dp.note;
+ const pct=dp.total?Math.min(100,Math.round(dd.mins/dp.total*100)):0;$('#todayBar').style.width=(dd.q&&pct<100?Math.max(pct,25):pct)+'%';
+ $('#todayProg').textContent=dp.total?`${dd.mins} of ${dp.total} minutes done${dd.counts?' · counts as a study day':''}`:'';
+ $('#todayBlocks').innerHTML=dp.blocks.map((b,i)=>{const on=!!S.plan.done[bkey(t,i)],rl=RLINK[b.s];return `<li class="${on?'done':''}"><input type="checkbox" data-blk="${i}" data-date="${t}" ${on?'checked':''} aria-label="Done"><span><span class="bt">${esc(b.t)}</span>${rl?`<span class="bs">Use: <a href="${esc(rl[1])}" target="_blank" rel="noopener">${esc(rl[0])}</a></span>`:''}</span><span class="bm">${b.m} min</span></li>`}).join('')||`<li><span></span><span>${esc(dp.note)}</span><span></span></li>`;
+ const qb=$('#quickBox');if(dp.quick){const on=!!S.plan.done[bkey(t,'q')];qb.hidden=false;qb.innerHTML=`<input type="checkbox" data-blk="q" data-date="${t}" ${on?'checked':''} aria-label="Done"><span><b>Busy day?</b> Do the 15-minute version instead: ${esc(dp.quick.t)}. It still counts toward your week.</span><span class="bm">15 min</span>`}else qb.hidden=true;
+ $('#gcalToday').href=dp.total?gcal('IELTS study: '+dp.focus,t,tm,dp.total,dayText(dp)):'https://calendar.google.com/';
+ // week
+ const mo=monday(t);let cnt=0,h2='';for(let i=0;i<7;i++){const d=addDays(mo,i),p=dayPlan(d,m),x=dayDone(p);if(x.counts)cnt++;const cls=x.full?'done':x.counts?'part':'';h2+=`<div class="${cls} ${d===t?'now':''}" title="${esc(fmtD(d))}: ${x.mins} of ${p.total} min"><b>${dayName(d).slice(0,2)}</b>${x.full?'done':x.counts?x.mins+'m':d>t?hm(p.total).replace(' min','m'):'–'}</div>`}
+ $('#weekDots').innerHTML=h2;
+ $('#weekGoal').innerHTML=`Goal: study on <b>5 of 7 days</b> (15 minutes counts). So far: <b>${cnt}</b>${cnt>=5?' <span class="chip ok">goal met</span>':''}. Key task: ${esc(KEYTASK[dp.phase]||KEYTASK.fond)}. Streak: <b>${streak()}</b> day${streak()===1?'':'s'}.`;
+ // coming up
+ const ev=[];if(isDate(S.profile.testDate))ev.push([S.profile.testDate,'Official IELTS test']);
+ const cp=checkpoints(m).find(c=>c.d>=t&&!c.fin);if(cp)ev.push([cp.d,'Checkpoint mock'+(cp.aim?' (aim '+cp.aim.toFixed(1)+')':'')]);
+ const td=targetDate();ev.push([td,isDate(S.profile.customDate)?'Your LPDP target date':'LPDP registration opens (est.)']);
+ if(isDate(S.unis.imp.deadline))ev.push([S.unis.imp.deadline,'Imperial application deadline']);
+ for(const it of S.timeline.items)if(!it.done&&it.s>=t&&diff(t,it.s)<=45)ev.push([it.s,it.t]);
+ ev.sort((a,b)=>a[0]<b[0]?-1:1);
+ $('#nextList').innerHTML=ev.filter(e=>e[0]>=t).slice(0,6).map(([d,l])=>`<li><span>${esc(l)}<br><span class="small mut">${esc(fmtD(d))}</span></span><b>${diff(t,d)===0?'today':'in '+diff(t,d)+' d'}</b></li>`).join('')||'<li class="mut">Nothing scheduled. Set your IELTS date in Study plan.</li>';
+ const R=readiness();
+ $('#readyList').innerHTML=[['IELTS vs target',R.ie,35],['LPDP documents',R.dc,35],['Contribution essay',R.es,15],['Imperial application',R.un,15]].map(([l,v])=>`<div><span>${l}</span><span class="bar"><i style="width:${Math.round(v*100)}%"></i></span><span>${Math.round(v*100)}%</span></div>`).join('')+`<div style="border-top:1px solid var(--bd);padding-top:8px"><span><b>Overall</b></span><span></span><span>${R.pct}%</span></div>`;
+}
+
+/* ---------- render: plan ---------- */
+let wkOff=0;
+function renderPlan(){
+ const m=planModel(),t=today(),L=lvl(),wd=+S.profile.wd,we=+S.profile.we,wk=5*wd+2*we;
+ $('#startSel').innerHTML='<option value="">Not sure yet</option>'+[4,4.5,5,5.5,6,6.5,7,7.5].map(v=>`<option value="${v}">About ${v.toFixed(1)}</option>`).join('');$('#startSel').value=S.profile.start===''||S.profile.start==null?'':String(S.profile.start);
+ $('#planSum').innerHTML=`About <b>${hm(wk)}</b> a week (5 × ${wd} min + 2 × ${hm(we)}). ${m.n} weeks from ${fmtD(m.start)} to ${m.hasTest?'your test on <b>'+fmtD(S.profile.testDate)+'</b>':'a 12-week horizon; set your test date to fit the plan'}. Extra drills on ${SK[S.profile.weak]}.`;
+ const dp=dayPlan(t,m),dd=dayDone(dp),mo=monday(t);let cnt=0;for(let i=0;i<7;i++)if(dayDone(dayPlan(addDays(mo,i),m)).counts)cnt++;
+ const cps=checkpoints(m),nc=cps.find(c=>c.d>=t);
+ $('#ladder').innerHTML=[
+  ['Every day',`Finish today's session (${hm(dp.total)}), or the 15-minute version on a busy day.`,dd.full?'<span class="chip ok">done today</span>':dd.counts?'<span class="chip wa">in progress</span>':'<span class="chip">not yet</span>'],
+  ['Every week',`Study on 5 of 7 days, and finish the key task: ${esc(KEYTASK[dp.phase])}.`,`<span class="chip ${cnt>=5?'ok':'br'}">${cnt}/5 days</span>`],
+  ['Every 4 weeks',nc?`Checkpoint mock on ${fmtD(nc.d)}${nc.aim?`: aim for ${nc.aim.toFixed(1)} overall`:'. Log a first mock to get an aim'}.`:'Checkpoints appear once the plan has dates.','<span class="chip br">'+(nc?'in '+diff(t,nc.d)+' d':'–')+'</span>'],
+  ['Final',`Official IELTS ${L.o.toFixed(1)}${L.m?' (min '+L.m.toFixed(1)+' each)':''}${m.hasTest?' on '+fmtD(S.profile.testDate):''}, then LPDP registration around ${fmtD(targetDate())}.`,meets(best('official'),L)?'<span class="chip ok">achieved</span>':'<span class="chip">ahead</span>']
+ ].map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span><span>${c}</span></li>`).join('');
+ // week grid
+ const ws=addDays(monday(t),wkOff*7),we2=addDays(ws,6);
+ $('#wkTitle').textContent=wkOff===0?'This week':`Week of ${fmtD(ws,false)}`;
+ $('#wkSub').textContent=`${fmtD(ws,false)} – ${fmtD(we2)} · ${PHN[phaseOf(m,ws)]} phase`;
+ let g='';for(let i=0;i<7;i++){const d=addDays(ws,i),p=dayPlan(d,m),x=dayDone(p);g+=`<div class="wd ${d===t?'today':''}"><div><h3>${dayName(d)} ${parseD(d).getDate()}</h3><span class="mut">${p.total?hm(p.total):''}</span> ${x.full?'<span class="chip ok">done</span>':x.counts?'<span class="chip wa">'+x.mins+' min</span>':''}</div><div class="f">${esc(p.focus)}</div>${p.blocks.length?`<ul>${p.blocks.map(b=>`<li>${esc(SK[b.s])} · ${b.m}m</li>`).join('')}</ul>`:`<span class="mut">${esc(p.note)}</span>`}</div>`}
+ $('#weekGrid').innerHTML=g;
+ // checkpoints
+ const base=S.profile.start!==''&&S.profile.start!=null;
+ $('#cpNote').textContent=(base||S.ielts.scores.length)?'Aims rise in half-band steps from your starting level to your target. They are goals to steer by, not predictions.':'Set "Your level now" above, or log a first mock, to see an aim for each checkpoint.';
+ $('#cpTable').innerHTML=`<thead><tr><th>Date</th><th>What</th><th class="n">Aim</th><th>Result</th></tr></thead><tbody>${cps.map(c=>`<tr><td>${esc(fmtD(c.d))}</td><td>${c.fin?(m.hasTest?'Official IELTS':'End of plan'):'Full mock test'}</td><td class="n">${c.aim?c.aim.toFixed(1):'–'}</td><td>${c.got?`${c.got.o.toFixed(1)} ${c.aim&&c.got.o>=c.aim?'<span class="chip ok">on track</span>':'<span class="chip wa">below aim</span>'}`:(c.d<t?'<span class="mut">not logged</span>':'<span class="mut">upcoming</span>')}</td></tr>`).join('')}</tbody>`;
+ // calendar
+ const until=(m.hasTest?S.profile.testDate:addDays(m.start,m.n*7)).replace(/-/g,''),d1=nextDow(t,[1,2,3,4,5]),d2=nextDow(t,[6,0]);
+ $('#gcalWd').href=gcal('IELTS study ('+wd+' min)',d1,S.profile.wdTime,wd,'Open your study planner to see today\'s tasks.\nWeekday plan: Mon Listening, Tue Writing Task 2, Wed Reading, Thu Speaking, Fri Writing Task 1 + weak skill.','RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL='+until);
+ $('#gcalWe').href=gcal('IELTS study ('+hm(we)+')',d2,S.profile.weTime,we,'Open your study planner to see this weekend\'s tasks.','RRULE:FREQ=WEEKLY;BYDAY=SA,SU;UNTIL='+until);
+ $('#calNote').textContent=`Times use ${S.profile.tz} (${tzInfo()[0]}). Weekdays at ${S.profile.wdTime}, weekends at ${S.profile.weTime}; change them under "Your time and target".`;
+}
+function renderLog(){
+ const t=today(),start=addDays(monday(t),-15*7),byDay={};for(const s of S.ielts.sessions)byDay[s.date]=(byDay[s.date]||0)+(+s.mins||0);
+ let h='';for(let i=0;i<112;i++){const d=addDays(start,i),m=byDay[d]||0,v=d>t?-1:m===0?0:m<30?1:m<60?2:m<120?3:4;h+=v<0?'<i style="visibility:hidden"></i>':`<i data-v="${v}" class="${d===t?'t':''}" title="${esc(fmtD(d))}: ${m} min"></i>`}
+ $('#heat').innerHTML=h;
+ const mo=monday(t),wk={};for(const s of S.ielts.sessions)if(s.date>=mo&&s.date<=addDays(mo,6))wk[s.skill]=(wk[s.skill]||0)+(+s.mins||0);
+ const ks=Object.keys(wk).sort((a,b)=>wk[b]-wk[a]),mx=Math.max(60,...Object.values(wk));
+ $('#skillBars').innerHTML=ks.length?ks.map(k=>`<div class="hb"><span>${esc(SK[k]||k)}</span><span class="bar"><i style="width:${(wk[k]/mx*100).toFixed(1)}%;background:var(--br)"></i></span><b>${wk[k]} min</b></div>`).join(''):'<p class="empty">Nothing logged this week yet.</p>';
+ const ss=[...S.ielts.sessions].sort((a,b)=>a.date<b.date?1:-1).slice(0,150);
+ $('#sessTable').innerHTML=ss.length?`<thead><tr><th>Date</th><th>Skill</th><th class="n">Minutes</th><th>Note</th><th></th></tr></thead><tbody>${ss.map(s=>`<tr><td>${esc(fmtD(s.date))}</td><td>${esc(SK[s.skill]||s.skill)}</td><td class="n">${+s.mins||0}</td><td>${esc(s.note||'')}</td><td><button class="x" data-act="delSess" data-id="${esc(s.id)}" aria-label="Delete session">×</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty" data-l="">No sessions yet.</td></tr></tbody>';
+}
+
+/* ---------- render: scores ---------- */
+function drawChart(){
+ const s=$('#chart');const W=s.clientWidth,H=s.clientHeight;const sc=sorted();$('#chartEmpty').style.display=sc.length?'none':'block';$('#chartFig').style.display=sc.length?'block':'none';if(!W||!H||!sc.length)return;
+ const t=today(),L=lvl(),narrow=W<520;
+ let d0=addDays(sc[0].date,-14);if(t<d0)d0=addDays(t,-14);let d1=isDate(S.profile.testDate)&&S.profile.testDate>t?addDays(S.profile.testDate,10):addDays(t,30);if(sc[sc.length-1].date>d1)d1=addDays(sc[sc.length-1].date,10);
+ const lo=Math.max(3,Math.floor(Math.min(...sc.map(x=>x.o),L.o)-1)),hi=Math.min(9,Math.ceil(Math.max(...sc.map(x=>x.o),L.o)+.5));
+ const P={l:34,r:narrow?12:120,t:14,b:narrow?16:30},span=Math.max(1,diff(d0,d1));
+ const x=d=>P.l+diff(d0,d)/span*(W-P.l-P.r),y=v=>P.t+(1-(v-lo)/(hi-lo))*(H-P.t-P.b);
+ let g='';for(let v=lo;v<=hi;v+=.5){const maj=v%1===0;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--bd)" ${maj?'':'stroke-dasharray="2 4"'}/>`+(maj?`<text x="${P.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" style="fill:var(--mut)">${v}</text>`:'')}
+ if(!narrow){const mm=parseD(d0);mm.setDate(1);mm.setMonth(mm.getMonth()+1);while(ymd(mm)<=d1){const xs=x(ymd(mm));g+=`<text x="${xs}" y="${H-P.b+18}" font-size="12" text-anchor="middle" style="fill:var(--mut)">${mm.toLocaleDateString('en-GB',{month:'short'})}</text>`;mm.setMonth(mm.getMonth()+1)}}
+ const tg=[[6.5,'LPDP 6.5']];if(L.o!==6.5)tg.push([L.o,'Imperial '+L.o.toFixed(1)]);else if(S.profile.level!=='lpdp')tg[0][1]='LPDP & Imperial 6.5';
+ for(const [v,lab] of tg)g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--wa)" stroke-width="1.5" stroke-dasharray="6 4"/>`+(narrow?`<text x="${W-P.r-2}" y="${y(v)-6}" text-anchor="end" font-size="12" font-weight="600" style="fill:var(--wa)">${esc(lab)}</text>`:`<text x="${W-P.r+8}" y="${y(v)+4}" font-size="12" font-weight="600" style="fill:var(--wa)">${esc(lab)}</text>`);
+ const xt=x(t);g+=`<line x1="${xt}" x2="${xt}" y1="${P.t}" y2="${H-P.b}" style="stroke:var(--mut)" stroke-dasharray="2 3"/><text x="${xt+4}" y="${P.t+10}" font-size="12" style="fill:var(--mut)">today</text>`;
+ if(isDate(S.profile.testDate)&&S.profile.testDate<=d1){const xx=x(S.profile.testDate);g+=`<line x1="${xx}" x2="${xx}" y1="${P.t}" y2="${H-P.b}" style="stroke:var(--br)" stroke-width="1.5"/><text x="${xx-4}" y="${P.t+10}" text-anchor="end" font-size="12" font-weight="600" style="fill:var(--br)">test</text>`}
+ if(sc.length>1)g+=`<polyline fill="none" style="stroke:var(--br)" stroke-width="2" stroke-linejoin="round" points="${sc.map(p=>x(p.date)+','+y(p.o)).join(' ')}"/>`;
+ for(const p of sc)g+=`<circle cx="${x(p.date)}" cy="${y(p.o)}" r="${p.type==='official'?6:5}" style="fill:${p.type==='official'?'var(--br)':'var(--sf)'};stroke:var(--br)" stroke-width="2"><title>${p.type==='official'?'Official':'Mock'} ${p.o} on ${esc(fmtD(p.date))}</title></circle>`;
+ const lp=sc[sc.length-1];g+=`<text x="${x(lp.date)+9}" y="${y(lp.o)-9}" font-size="14" font-weight="650" style="fill:var(--ink)">${lp.o.toFixed(1)}</text>`;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
+}
+function renderScores(){
+ const sc=sorted().reverse(),L=lvl();
+ $('#chartKey').textContent='● official  ○ mock  — target';
+ $('#scoreTable').innerHTML=sc.length?`<thead><tr><th>Date</th><th>Type</th><th class="n">L</th><th class="n">R</th><th class="n">W</th><th class="n">S</th><th class="n">Overall</th><th>Against target</th><th></th></tr></thead><tbody>${sc.map(s=>`<tr><td>${esc(fmtD(s.date))}</td><td>${s.type==='official'?'<b>Official</b>':'Mock'}</td><td class="n">${esc(s.l)}</td><td class="n">${esc(s.r)}</td><td class="n">${esc(s.w)}</td><td class="n">${esc(s.s)}</td><td class="n"><b>${s.o.toFixed(1)}</b></td><td>${meets(s,L)?'<span class="ok">meets '+esc(L.label)+'</span>':'<span class="warn">'+(s.o<L.o?(L.o-s.o).toFixed(1)+' below overall':'a skill below '+L.m.toFixed(1))+'</span>'}</td><td><button class="x" data-act="delScore" data-id="${esc(s.id)}" aria-label="Delete score">×</button></td></tr>`).join('')}</tbody>`:'<tbody><tr><td class="empty" data-l="">No scores yet.</td></tr></tbody>';
+ const la=latest();
+ $('#gapNote').textContent=(la?`Latest: ${la.type==='official'?'official test':'mock'} on ${fmtD(la.date)}. `:'Bars appear after your first score. ')+`Target: ${L.label}, ${L.o.toFixed(1)} overall${L.m?', '+L.m.toFixed(1)+' in each skill':''}.`;
+ const pos=v=>(clamp(v,4,9)-4)/5*100;
+ $('#gapBars').innerHTML=[['l','Listening'],['r','Reading'],['w','Writing'],['s','Speaking'],['o','Overall']].map(([k,n])=>{const v=la?la[k]:0,need=k==='o'?L.o:Math.max(L.m,0),gap=la?need-v:0;return `<div class="gap"><span>${n}</span><span class="tr"><span class="fl" style="width:${la?pos(v).toFixed(1):0}%;${k==='o'?'background:var(--ok)':''}"></span>${need?`<span class="tk" style="left:${pos(need).toFixed(1)}%"></span>`:''}</span><b>${la?v.toFixed(1):'–'}${la&&gap>0?` <span class="bad small">−${gap.toFixed(1)}</span>`:''}</b></div>`}).join('')+'<p class="small mut">Scale 4–9. The orange tick is what you need.</p>';
+ const off=best('official');
+ if(off){const exp=addDays(off.date,730);$('#validity').innerHTML=`Best official result <b>${off.o.toFixed(1)}</b> (${esc(fmtD(off.date))}) is valid until about <b>${esc(fmtD(exp))}</b>${exp<targetDate()?' — <span class="bad">expires before your LPDP target date</span>':''}.`}
+ else $('#validity').innerHTML='<span class="mut">No official result yet. LPDP accepts certificates issued within the last two years; Imperial needs scores still valid when the course starts.</span>';
+ previewScore();drawChart();
+}
+function previewScore(){const v=['L','R','W','S'].map(k=>parseFloat($('#sc'+k).value));$('#scPreview').textContent='Overall: '+(v.every(n=>!isNaN(n))?band(...v).toFixed(1):'–')}
+
+/* ---------- render: lpdp ---------- */
+function renderLpdp(){
+ const t=today(),a=ROUTES.A,b=ROUTES.B;
+ $('#routeA').innerHTML=`If 2027 follows 2026: registration <b>${fmtD(a.open,false)} – ${fmtD(a.close)}</b> (in ${diff(t,a.open)} days), result around ${fmtD(a.res,false)}. Fits an autumn 2027 start at Imperial, but you need IELTS 6.5 or an unconditional LoA by mid-February.`;
+ $('#routeB').innerHTML=`If 2027 follows 2026: registration <b>${fmtD(b.open,false)} – ${fmtD(b.close)}</b> (in ${diff(t,b.open)} days), result around ${fmtD(b.res,false)}, after most Imperial master's courses start. Plan for 2028 entry, or ask Imperial about deferral.`;
+ const p=S.profile,yr=targetYear(),out=[],lim=AGE[p.cat]||AGE.umum;
+ if(isDate(p.birth)){const age=yr-parseD(p.birth).getFullYear();out.push([age<=lim[1]?'ok':'bad',`Age: you will be ${age} on 31 Dec ${yr}; the ${lim[0]} limit for a master's is ${lim[1]}.`])}else out.push(['',`Age: add your date of birth. The ${lim[0]} limit for a master's is ${lim[1]}, counted on 31 December of the registration year.`]);
+ if(p.ipk!==''&&p.ipk!=null){const g=+p.ipk;out.push([g>=3?'ok':'bad',`GPA ${g.toFixed(2)} against the 3.00 minimum.`])}else out.push(['','GPA: add your bachelor’s GPA. LPDP needs 3.00 for a master’s.']);
+ const off=best('official'),mk=best('mock');
+ if(p.loa)out.push(['ok','English: an unconditional LoA waives the certificate (2026 batch 2 rule).']);
+ else if(off&&off.o>=6.5){const ok=addDays(off.date,730)>=targetDate();out.push([ok?'ok':'warn',`English: official IELTS ${off.o.toFixed(1)} meets 6.5`+(ok?'.':', but it will be over two years old.')])}
+ else if(off)out.push(['bad',`English: official IELTS ${off.o.toFixed(1)} is below 6.5.`]);
+ else if(mk)out.push(['warn',`English: best mock ${mk.o.toFixed(1)}. Only an official certificate counts.`]);
+ else out.push(['','English: no score yet. You need IELTS 6.5, TOEFL iBT 80 or PTE 58.']);
+ $('#eligList').innerHTML=out.map(([c,tx])=>`<li><span class="ic ${c}">${c==='ok'?'✓':c==='bad'?'✕':c==='warn'?'!':'?'}</span><span>${esc(tx)}</span></li>`).join('');
+ renderDocs();
+}
+function renderDocs(){
+ const ds=docStats();$('#docSum').textContent=`${ds.r} ready · ${ds.p} in progress · ${ds.n-ds.r-ds.p} to do`;
+ $('#docTable').innerHTML=`<thead><tr><th>Document</th><th>Status</th><th>File</th><th>Note</th></tr></thead><tbody>${LDOCS.map(([id,t,d])=>{const v=S.lpdp.docs[id]||{},f=FILES.find(x=>x.id===v.file);return `<tr><td><b class="${v.st==='done'?'ok':''}">${esc(t)}</b><span class="small mut">${esc(d)}</span></td><td><select data-doc="${id}" data-f="st" aria-label="Status"><option value="">To do</option><option value="doing" ${v.st==='doing'?'selected':''}>In progress</option><option value="done" ${v.st==='done'?'selected':''}>Ready</option></select></td><td>${FILES.length?`<select data-doc="${id}" data-f="file" aria-label="File"><option value="">None</option>${FILES.map(x=>`<option value="${esc(x.id)}" ${v.file===x.id?'selected':''}>${esc(x.name.length>30?x.name.slice(0,28)+'…':x.name)}</option>`).join('')}</select>${f?' '+openLink(f,'open'):''}`:'<span class="small mut">Add in Materials</span>'}</td><td><input data-doc="${id}" data-f="note" value="${esc(v.note||'')}" maxlength="120" placeholder="Note" aria-label="Note"></td></tr>`}).join('')}</tbody>`;
+}
+function openLink(f,label){return f.local?`<button class="btn sm" data-act="openLocal" data-id="${esc(f.id)}">${esc(label)}</button>`:`<a class="${label==='open'?'small':'btn sm'}" href="/_blob/${encodeURIComponent(f.assetId)}" target="_blank" rel="noopener">${esc(label)}</a>`}
+
+/* ---------- render: universities ---------- */
+function renderUnis(){
+ const off=best('official'),mk=best('mock'),ref=off||mk,t=today(),im=S.unis.imp,IL=LEVELS[im.level]||LEVELS.std;
+ const all=[{id:'imp',name:'Imperial College London',program:im.program||'Programme not chosen',o:IL.o,m:IL.m,deadline:im.deadline,status:im.status,link:im.link,pin:true}].concat(S.unis.list);
+ $('#cmpNote').textContent=ref?`Compared with your best ${off?'official':'mock'} score: ${ref.o.toFixed(1)} (L ${ref.l} · R ${ref.r} · W ${ref.w} · S ${ref.s}).`:'Log a score to see which requirements you meet.';
+ $('#cmpTable').innerHTML=`<thead><tr><th>Programme</th><th class="n">IELTS needed</th><th>You</th><th>Deadline</th><th>Status</th><th></th></tr></thead><tbody>${all.map(u=>{const ok=ref?(ref.o>=u.o&&['l','r','w','s'].every(k=>ref[k]>=(+u.m||0))):null,dd=isDate(u.deadline)?diff(t,u.deadline):null,lk=safeUrl(u.link);
+  return `<tr><td><b>${lk?`<a href="${esc(lk)}" target="_blank" rel="noopener">${esc(u.name)}</a>`:esc(u.name)}</b><br><span class="small mut">${esc(u.program||'')}</span></td><td class="n">${(+u.o).toFixed(1)}${+u.m?` <span class="small mut">(${(+u.m).toFixed(1)} each)</span>`:''}</td><td>${ok===null?'<span class="mut">no score</span>':ok?'<span class="ok">meets</span>':`<span class="warn">${ref.o<u.o?(u.o-ref.o).toFixed(1)+' short':'one skill short'}</span>`}</td><td>${dd===null?'<span class="mut">not set</span>':esc(fmtD(u.deadline))+`<br><span class="small ${dd>=0&&dd<30?'bad':'mut'}">${dd<0?'passed':'in '+dd+' days'}</span>`}</td><td>${u.pin?esc((STATUS.find(s=>s[0]===u.status)||STATUS[0])[1]):`<select class="status-sel" data-uni="${esc(u.id)}" aria-label="Status">${STATUS.map(([k,n])=>`<option value="${k}" ${u.status===k?'selected':''}>${n}</option>`).join('')}</select>`}</td><td>${u.pin?'':`<button class="x" data-act="delUni" data-id="${esc(u.id)}" aria-label="Remove">×</button>`}</td></tr>`}).join('')}</tbody>`;
+}
+
+/* ---------- render: timeline ---------- */
+function tmplItems(){
+ const t=today(),r=S.profile.path==='A'?'A':'B',R=ROUTES[r],test=isDate(S.profile.testDate)&&S.profile.testDate>t?S.profile.testDate:(r==='A'?addDays(t,49):addDays(t,98));
+ return [['Diagnostic IELTS mock (weekend)',t,addDays(t,6),'ielts',0],['IELTS study, following the daily plan',addDays(t,7),addDays(test,-1),'ielts',0],['Official IELTS test',test,test,'ielts',0],['Choose Imperial programme; check its application rounds',t,addDays(t,20),'uni',0],['Imperial personal statement and referees',addDays(t,10),addDays(t,45),'uni',0],['Submit Imperial application',addDays(t,40),addDays(t,55),'uni',0],['LPDP contribution essay',addDays(t,7),addDays(R.open,-5),'essay',0],['Prepare LPDP documents',addDays(t,14),addDays(R.open,-1),'lpdp',0],['LPDP registration (est.)',R.open,R.close,'lpdp',1],['LPDP interview stage (est.)',R.sub[0],R.sub[1],'lpdp',1],['LPDP final result (est.)',R.res,R.res,'lpdp',1]].map(a=>({id:uid(),t:a[0],s:a[1],e:a[2]<a[1]?a[1]:a[2],cat:a[3],est:!!a[4],done:false}));
+}
+function renderTimeline(){
+ const its=[...S.timeline.items].sort((a,b)=>a.s<b.s?-1:1),t=today();
+ $('#tmplBtn').textContent=its.length?'Add template again':'Load template for my route';
+ if(!its.length){$('#gantt').innerHTML='<p class="empty" style="grid-column:1/-1">No milestones yet. Load the template for your route, then edit it, or add your own below.</p>';return}
+ const s0=parseD(t);s0.setDate(1);let a=ymd(s0);for(const i of its)if(i.s<a){const d=parseD(i.s);d.setDate(1);a=ymd(d)}
+ let end=addDays(a,365);for(const i of its)if(i.e>end)end=i.e;const e=parseD(end);e.setMonth(e.getMonth()+1,1);const b=ymd(e),span=diff(a,b),px=d=>diff(a,d)/span*100;
+ const months=[],mm=parseD(a);while(ymd(mm)<b){months.push(ymd(mm));mm.setMonth(mm.getMonth()+1)}
+ const grid=months.map(d=>{const p=px(d).toFixed(3);return `linear-gradient(90deg,transparent calc(${p}% - 1px),var(--bd) calc(${p}% - 1px),var(--bd) ${p}%,transparent ${p}%)`}).join(',');
+ let h=`<div class="gh l"></div><div class="gh">${months.map(d=>`<span style="left:${px(d).toFixed(2)}%">${parseD(d).toLocaleDateString('en-GB',{month:'short'})}${parseD(d).getMonth()===0?' '+parseD(d).getFullYear():''}</span>`).join('')}</div>`;
+ for(const i of its){const l=px(i.s),w=Math.max(.6,px(addDays(i.e,1))-l);h+=`<div class="gl ${i.done?'done':''}"><input type="checkbox" data-ms="${esc(i.id)}" ${i.done?'checked':''} aria-label="Done"><span class="t">${esc(i.t)}<br><span class="small mut">${esc(fmtD(i.s,false))}${i.e!==i.s?' – '+esc(fmtD(i.e)):''}${i.est?' · estimate':''}</span></span><button class="x" data-act="delMs" data-id="${esc(i.id)}" aria-label="Delete">×</button></div><div class="gt" style="--months:${grid}"><span class="gb c-${esc(i.cat)} ${i.est?'est':''}" style="left:${l.toFixed(2)}%;width:${w.toFixed(2)}%;${i.done?'opacity:.4':''}" title="${esc(i.t)}"></span>${t>=a&&t<=b?`<span class="td" style="left:${px(t).toFixed(2)}%"></span>`:''}</div>`}
+ $('#gantt').innerHTML=h;
+}
+
+/* ---------- render: essays & interview ---------- */
+function meter(el,n,lo,hi){const mx=hi*1.25;el.innerHTML=`${lo?`<span class="zone" style="left:${(lo/mx*100).toFixed(1)}%;width:${((hi-lo)/mx*100).toFixed(1)}%"></span>`:''}<i style="width:${Math.min(100,n/mx*100).toFixed(1)}%;${n>hi?'background:var(--da)':''}"></i>`}
+function renderEssayMeters(){
+ const c=words(S.essays.contrib);meter($('#mContrib'),c,1500,2000);$('#cContrib').innerHTML=`<b>${c.toLocaleString('en-GB')}</b> words · ${c<1500?(1500-c).toLocaleString('en-GB')+' to reach 1,500':c>2000?'<span class="bad">'+(c-2000).toLocaleString('en-GB')+' over 2,000</span>':'<span class="ok">within 1,500–2,000</span>'}`;
+ const p=words(S.essays.ps),lim=+S.essays.psLimit||0;meter($('#mPs'),p,lim?lim*.85:0,lim||Math.max(800,p));$('#cPs').innerHTML=`<b>${p.toLocaleString('en-GB')}</b> words`+(lim?` of ${lim.toLocaleString('en-GB')}${p>lim?' <span class="bad">(over the limit)</span>':''}`:' · add the course page limit above');
+}
+let eTab='contrib',curQ='';
+function renderEssayFb(){
+ const f=S.essays.fb[eTab],box=$('#essayFb');
+ if(!f){box.innerHTML='<p class="empty">No review yet. Write at least 150 words, then ask.</p>';return}
+ const sc=f.scores||{};
+ box.innerHTML=`<p class="small mut">Reviewed ${esc(fmtD(f.at))} · ${+f.words||0} words</p><p style="font-weight:600">${esc(f.verdict||'')}</p><div class="sc">${Object.keys(sc).map(k=>`<span class="chip br">${esc(k)} ${esc(sc[k])}/5</span>`).join('')}</div>${(f.strengths||[]).length?`<div><b class="ok">Keep</b><ul>${f.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${(f.fixes||[]).length?`<div><b class="warn">Fix next</b><ul>${f.fixes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}${(f.rewrites||[]).map(r=>`<div class="rw"><s>${esc(r.original)}</s><ins>${esc(r.better)}</ins></div>`).join('')}`;
+}
+function renderILog(){const lg=[...S.interview.log].reverse();$('#iLog').innerHTML=lg.length?lg.map(x=>`<details><summary>${esc(fmtD(x.at,false))} · ${x.score?esc(x.score)+'/5 · ':''}${esc((x.q||'').slice(0,60))}${(x.q||'').length>60?'…':''}</summary><p class="small"><b>Q:</b> ${esc(x.q)}</p><p class="small" style="margin-top:6px"><b>Your answer:</b> ${esc(x.a)}</p>${x.stronger?`<p class="small" style="margin-top:6px"><b>Stronger version:</b> ${esc(x.stronger)}</p>`:''}<button class="x" data-act="delLog" data-id="${esc(x.id)}" aria-label="Delete">×</button></details>`).join(''):'<p class="empty">Saved answers appear here.</p>'}
+
+/* ---------- render: files, resources, account ---------- */
+let fFilter='All',fQuery='';
+const canUpload=()=>(ST.assets&&ST.mode==='cloud')||(typeof indexedDB!=='undefined'&&ST.mode!=='init');
+function renderFiles(){
+ const cloud=ST.assets&&ST.mode==='cloud';
+ $('#pickBtn').style.display=canUpload()?'inline-flex':'none';
+ $('#dropMsg').textContent=ST.mode==='init'?'Connecting…':cloud?'PDF, image, Markdown, CSV or text, up to 32 MB each. Files are stored in your Claude account. Drag files here or choose them.':'PDF, image, Markdown, CSV or text. Files are stored in this browser only. Drag files here or choose them.';
+ const used=['All',...TAGS.filter(t=>FILES.some(f=>f.tag===t))];
+ $('#fFilters').innerHTML=used.map(t=>`<button aria-pressed="${t===fFilter}" data-act="fFilter" data-t="${esc(t)}">${esc(t)}${t==='All'?' · '+FILES.length:''}</button>`).join('');
+ const q=fQuery.toLowerCase(),fl=FILES.filter(f=>(fFilter==='All'||f.tag===fFilter)&&(!q||(f.name+' '+(f.sum?f.sum.summary:'')).toLowerCase().includes(q))).sort((a,b)=>(b.added||'')>(a.added||'')?1:-1);
+ $('#fList').innerHTML=fl.length?fl.map(f=>{const s=f.sum;return `<article class="card file"><div class="fh"><span class="nm">${esc(f.name)}<br><span class="small mut">${esc(fmtD(f.added))} · ${((+f.size||0)/1048576).toFixed(2)} MB${f.local?' · this browser':''}</span></span><select data-ftag="${esc(f.id)}" aria-label="Category">${TAGS.map(t=>`<option ${t===f.tag?'selected':''}>${esc(t)}</option>`).join('')}</select>${openLink(f,'Open')}<button class="btn sm pri ai" data-act="sumFile" data-id="${esc(f.id)}">${s?'Summarise again':'Summarise + flashcards'}</button><button class="btn sm" data-act="delFile" data-id="${esc(f.id)}">Delete</button></div><div class="small" id="fs-${esc(f.id)}"></div>${s?`<p style="margin-top:10px">${esc(s.summary)}</p>${(s.points||[]).length?`<ul style="margin:8px 0 0;padding-left:20px">${s.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${(s.cards||[]).length?`<div class="cards">${s.cards.map(c=>`<button class="fc" data-act="flip"><span>${esc(c.q)}</span><span class="a">${esc(c.a)}</span></button>`).join('')}</div>`:''}`:''}</article>`}).join(''):`<p class="empty">${FILES.length?'Nothing matches this filter.':'No materials yet. A good first upload: the official LPDP guidebook PDF.'}</p>`;
+ $('#upTag').innerHTML=TAGS.map(t=>`<option ${t===S.profile.uploadTag?'selected':''}>${esc(t)}</option>`).join('');
+ renderDocs();
+}
+function renderResources(){$('#resList').innerHTML=RES.map(([g,items])=>`<article class="card"><h2 style="margin-bottom:6px">${esc(g)}</h2><ul class="res">${items.map(([t,u,d,b])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a> <span class="chip ${b.startsWith('Official')?'br':''}">${esc(b)}</span><p>${esc(d)}</p></li>`).join('')}</ul></article>`).join('')}
+function renderStore(){const el=$('#storeInfo');if(!el)return;el.innerHTML=ST.mode==='cloud'?'Saved privately to <b>your Claude account</b>, so it follows you to any device where you open this page in Claude. Another Claude account gets its own separate copy.':ST.mode==='init'?'Connecting…':'Saved in <b>this browser</b> on this device. Clearing browser data deletes it, so export a backup now and then.'}
+function renderAI(){document.body.classList.toggle('has-ai',!!(ST.sample||lsGet(LSK)));const k=lsGet(LSK);$('#aiInfo').innerHTML=ST.sample?'Connected through the Claude account you are signed in with. Essay review, interview scoring and material summaries use it.':k?'Connected with your Anthropic API key (stored in this browser only).':'Not connected. Inside Claude this connects automatically. Outside Claude, add an Anthropic API key to turn on essay review, interview scoring and summaries.';$('#keyBox').style.display=ST.sample?'none':'block'}
+function renderAll(){renderShell();renderToday();renderPlan();renderLog();renderScores();renderLpdp();renderUnis();renderTimeline();renderEssayMeters();renderEssayFb();renderILog();renderFiles();renderStore();renderAI()}
+function refresh(){renderShell();renderToday();renderPlan();renderLog();renderScores();renderLpdp();renderUnis();renderTimeline()}
+
+/* ---------- Claude ---------- */
+function pj(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw new Error('format');return JSON.parse(t.slice(a,b+1))}
+function aiErr(e){const c=e&&e.code;return c==='no_ai'?'Connect Claude first in Settings & data.':c==='bad_key'?'The API key was not accepted. Check it in Settings & data.':c==='not_granted'?'Claude access was not granted for this page.':c==='rate_limited'?'Too many requests. Wait a minute and try again.':'Claude could not answer just now. Try again shortly.'}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+async function ask(prompt,opts){opts=opts||{};
+ if(ST.sample){const r=await ST.sample(prompt,Object.assign({modelTier:'default'},opts));return r&&r.text||''}
+ const k=lsGet(LSK);if(!k)throw {code:'no_ai'};
+ const content=[];for(const im of opts.images||[])content.push({type:'image',source:{type:'base64',media_type:im.type||'image/png',data:await b64(im)}});content.push({type:'text',text:prompt});
+ let r;try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:2500,messages:[{role:'user',content}]})})}catch(e){throw {code:'network'}}
+ if(!r.ok)throw {code:r.status===401?'bad_key':r.status===429?'rate_limited':'api'};
+ const j=await r.json();return (j.content||[]).map(c=>c.text||'').join('');
+}
+const ctx=()=>{const im=S.unis.imp;return `The applicant aims for a master's at Imperial College London${im.program?' ('+im.program+')':''}, funded by Indonesia's LPDP scholarship, ${S.profile.prog==='share'?'SHARE':'STEM Strategic Industries'} scheme.`};
+let pdfReady=null;
+const loadScript=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function loadPdf(){if(!pdfReady)pdfReady=(async()=>{const b='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';await loadScript(b+'pdf.min.js');await loadScript(b+'pdf.worker.min.js');window.pdfjsLib.GlobalWorkerOptions.workerSrc=b+'pdf.worker.min.js'})();return pdfReady}
+async function fileBlob(f){if(f.local){const b=await IDB.get(f.id);if(!b)throw new Error('missing');return b}const r=await fetch('/_blob/'+encodeURIComponent(f.assetId));if(!r.ok)throw new Error('fetch');return r.blob()}
+async function fileContent(f,say){const blob=await fileBlob(f),ty=(f.type||blob.type||'').toLowerCase();
+ if(ty.startsWith('image/'))return {img:blob};
+ if(ty==='application/pdf'||/\.pdf$/i.test(f.name)){say('Reading the PDF…');await loadPdf();const doc=await window.pdfjsLib.getDocument({data:await blob.arrayBuffer()}).promise;let txt='';for(let i=1;i<=Math.min(doc.numPages,40);i++){const c=await (await doc.getPage(i)).getTextContent();txt+=c.items.map(x=>x.str).join(' ')+'\n';if(txt.length>60000)break}return {text:txt.slice(0,60000)}}
+ return {text:(await blob.text()).slice(0,60000)};
+}
+async function storeFile(f){if(f.local){saveLocalFiles();return}const {id,local,...rec}=f;await fcol().doc(id).set(clone(rec))}
+
+/* ---------- timer ---------- */
+let TM={on:false,start:0,acc:0};try{const o=JSON.parse(lsGet(LST)||'null');if(o)TM=o}catch(e){}
+const tmMs=()=>TM.acc+(TM.on?Date.now()-TM.start:0);
+function tmPaint(){const s=Math.floor(tmMs()/1000);$('#tmrTime').textContent=(s>=3600?Math.floor(s/3600)+':':'')+p2(Math.floor(s/60)%60)+':'+p2(s%60);$('#tmrBtn').textContent=TM.on?'Pause':tmMs()?'Resume':'Start timer'}
+setInterval(()=>{if(TM.on)tmPaint()},1000);
+
+/* ---------- actions ---------- */
+const ACT={
+ restartPlan(){S.plan.start=monday(today());save('plan');refresh();toast('Plan restarts this week.')},
+ wk(b){const d=+b.dataset.d;wkOff=d===0?0:wkOff+d;renderPlan()},
+ tmrToggle(){if(TM.on){TM.acc+=Date.now()-TM.start;TM.on=false}else{TM.start=Date.now();TM.on=true}lsSet(LST,JSON.stringify(TM));tmPaint()},
+ tmrStop(){const m=Math.round(tmMs()/60000);TM={on:false,start:0,acc:0};lsSet(LST,JSON.stringify(TM));tmPaint();if(m<1){toast('Less than a minute, nothing logged.');return}const dp=dayPlan(today());S.ielts.sessions.push({id:uid(),date:today(),skill:(dp.blocks[0]||{}).s||'M',mins:Math.min(600,m),note:'Timer · '+dp.focus});save('ielts');refresh();toast(m+' min added to today.')},
+ icsAll(){const m=planModel(),t=today(),days=[];const last=m.hasTest?m.end:addDays(m.start,m.n*7-1);for(let d=t;d<=last;d=addDays(d,1))days.push(dayPlan(d,m));saveFile('ielts-study-plan.ics',buildIcs(days))},
+ icsWeek(){const m=planModel(),mo=monday(today()),days=[];for(let i=0;i<7;i++)days.push(dayPlan(addDays(mo,i),m));saveFile('ielts-study-week.ics',buildIcs(days.filter(d=>d.date>=today())))},
+ delScore(b){S.ielts.scores=S.ielts.scores.filter(s=>s.id!==b.dataset.id);save('ielts');refresh()},
+ delSess(b){const s=S.ielts.sessions.find(x=>x.id===b.dataset.id);if(s&&s.task){delete S.plan.done[s.task];save('plan')}S.ielts.sessions=S.ielts.sessions.filter(x=>x.id!==b.dataset.id);save('ielts');refresh()},
+ delUni(b){S.unis.list=S.unis.list.filter(u=>u.id!==b.dataset.id);save('unis');renderUnis()},
+ tmpl(){S.timeline.items=S.timeline.items.concat(tmplItems());save('timeline');renderTimeline();renderToday()},
+ delMs(b){S.timeline.items=S.timeline.items.filter(i=>i.id!==b.dataset.id);save('timeline');renderTimeline()},
+ etab(b){eTab=b.dataset.k;$$('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));$('#ePane-contrib').hidden=eTab!=='contrib';$('#ePane-ps').hidden=eTab!=='ps';renderEssayFb()},
+ async essayFb(b){
+  const txt=S.essays[eTab]||'',n=words(txt),box=$('#essayFb');if(n<150){box.innerHTML='<p class="warn">Write at least 150 words first.</p>';return}
+  b.disabled=true;b.textContent='Reading your draft…';box.innerHTML='<p class="mut">Claude is reading the draft…</p>';
+  const brief=eTab==='contrib'?'the LPDP essay on the plan to return to Indonesia and contribute after study (1,500–2,000 words)':`the Imperial College London personal statement${S.essays.psLimit?' (limit '+S.essays.psLimit+' words)':''}`;
+  try{const j=pj(await ask(`You are a precise, encouraging reviewer. ${ctx()} Review ${brief}. Judge structure, specificity and measurability, evidence from the applicant's record, fit between the study plan and Indonesia's needs, and language. The draft may be in English or Indonesian; write feedback in plain English. Reply with ONLY JSON: {"verdict":"one sentence","scores":{"structure":1-5,"specificity":1-5,"evidence":1-5,"alignment":1-5,"language":1-5},"strengths":["max 4"],"fixes":["max 4, each actionable"],"rewrites":[{"original":"short exact quote","better":"improved version"}]} with at most 3 rewrites.\n\nDRAFT:\n<<<\n${txt.slice(0,40000)}\n>>>`,{modelTier:'complex'}));
+   S.essays.fb[eTab]={at:today(),words:n,verdict:String(j.verdict||''),scores:j.scores||{},strengths:(j.strengths||[]).map(String).slice(0,4),fixes:(j.fixes||[]).map(String).slice(0,4),rewrites:(j.rewrites||[]).slice(0,3).map(r=>({original:String(r.original||''),better:String(r.better||'')}))};save('essays');renderEssayFb()}
+  catch(e){box.innerHTML=`<p class="bad">${esc(aiErr(e))}</p>`}finally{b.disabled=false;b.textContent='Ask Claude to review'}
+ },
+ async newQ(b){const th=$('#iTheme').value,bank=QBANK[th]||QBANK['Motivation and background'];$('#iFb').innerHTML='';$('#iA').value='';
+  const pick=()=>{curQ=bank[Math.floor(Math.random()*bank.length)];$('#iQ').textContent=curQ};
+  if(!(ST.sample||lsGet(LSK))){pick();return}
+  b.disabled=true;$('#iQ').textContent='Writing a question…';
+  try{curQ=(await ask(`You sit on an LPDP interview panel. ${ctx()} Theme: ${th}. Write ONE probing interview question in ${S.interview.lang==='id'?'Bahasa Indonesia':'English'} that tests depth rather than rehearsed answers. Reply with the question only.`,{modelTier:'quick',cache:false})).trim().replace(/^["']|["']$/g,'');if(!curQ)throw 0;$('#iQ').textContent=curQ}catch(e){pick()}finally{b.disabled=false}},
+ async evalA(b){const a=$('#iA').value.trim();if(!curQ){$('#iFb').innerHTML='<p class="warn">Get a question first.</p>';return}if(words(a)<15){$('#iFb').innerHTML='<p class="warn">Give a fuller answer, at least a few sentences.</p>';return}
+  b.disabled=true;b.textContent='Scoring…';
+  try{const j=pj(await ask(`You are an LPDP interview panellist. ${ctx()} Question: "${curQ}". Answer: <<<${a.slice(0,6000)}>>>. Score directness, specificity, evidence and conviction. Feedback in plain English; the stronger version in the language of the answer. Reply with ONLY JSON: {"score":1-5,"strengths":["max 3"],"fixes":["max 3"],"stronger":"a tighter answer of at most 120 words using the candidate's own facts"}`));
+   const x={id:uid(),at:today(),q:curQ,a:a.slice(0,3000),score:clamp(Math.round(+j.score||0),1,5),stronger:String(j.stronger||'').slice(0,1500)};
+   $('#iFb').innerHTML=`<p><span class="chip br">${esc(x.score)}/5</span></p>${(j.strengths||[]).length?`<div><b class="ok">Worked</b><ul>${j.strengths.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:''}${(j.fixes||[]).length?`<div><b class="warn">Sharpen</b><ul>${j.fixes.slice(0,3).map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>`:''}${x.stronger?`<div class="rw"><b>Stronger version</b><ins>${esc(x.stronger)}</ins></div>`:''}`;
+   S.interview.log.push(x);if(S.interview.log.length>40)S.interview.log.shift();save('interview');renderILog()}
+  catch(e){$('#iFb').innerHTML=`<p class="bad">${esc(aiErr(e))}</p>`}finally{b.disabled=false;b.textContent='Score my answer'}},
+ saveA(){const a=$('#iA').value.trim();if(!curQ||!a)return;S.interview.log.push({id:uid(),at:today(),q:curQ,a:a.slice(0,3000)});if(S.interview.log.length>40)S.interview.log.shift();save('interview');renderILog();$('#iFb').innerHTML='<p class="ok">Saved to your log.</p>'},
+ delLog(b){S.interview.log=S.interview.log.filter(x=>x.id!==b.dataset.id);save('interview');renderILog()},
+ fFilter(b){fFilter=b.dataset.t;renderFiles()},
+ flip(b){b.classList.toggle('open')},
+ async openLocal(b){const f=FILES.find(x=>x.id===b.dataset.id);if(!f)return;try{const bl=await IDB.get(f.id);const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000)}catch(e){toast('This file is not available in this browser.')}},
+ async delFile(b){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure? Delete';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Delete'}},4000);return}
+  const f=FILES.find(x=>x.id===b.dataset.id);if(!f)return;b.disabled=true;
+  if(f.local){try{await IDB.del(f.id)}catch(e){}}else{try{if(ST.assets&&f.assetId)await ST.assets.delete(f.assetId)}catch(e){}try{await fcol().doc(f.id).delete()}catch(e){}}
+  FILES=FILES.filter(x=>x.id!==f.id);saveLocalFiles();let ch=false;for(const k in S.lpdp.docs)if(S.lpdp.docs[k].file===f.id){S.lpdp.docs[k].file='';ch=true}if(ch)save('lpdp');renderFiles()},
+ async sumFile(b){const f=FILES.find(x=>x.id===b.dataset.id);if(!f)return;const st=$('#fs-'+CSS.escape(f.id)),say=t=>{st.textContent=t};b.disabled=true;say('Preparing…');
+  try{const c=await fileContent(f,say);const opts={modelTier:'default'};let body;
+   if(c.img){if(ST.sample){const lim=ST.sample.limits?await ST.sample.limits():{};if(!lim||!lim.images)throw {code:'img'}}opts.images=[c.img];body='(The material is the attached image.)'}else{if(!c.text||c.text.trim().length<40)throw {code:'empty'};body=`<<<\n${c.text}\n>>>`}
+   say('Claude is summarising…');
+   const j=pj(await ask(`You are a study assistant for an Indonesian student preparing for IELTS Academic and the LPDP scholarship (target: a master's at Imperial College London). Summarise this material titled "${f.name}" in plain English. Reply with ONLY JSON: {"summary":"3-5 sentences","points":["up to 6 key points"],"cards":[{"q":"question","a":"short answer"}],"tag":"one of: ${TAGS.join(', ')}"} with exactly 5 cards that test the material.\n\nMATERIAL:\n${body}`,opts));
+   f.sum={summary:String(j.summary||''),points:(j.points||[]).map(String).slice(0,6),cards:(j.cards||[]).slice(0,6).map(x=>({q:String(x.q||''),a:String(x.a||'')})),at:today()};if(TAGS.includes(j.tag)&&f.tag==='Other')f.tag=j.tag;
+   await storeFile(f);renderFiles()}
+  catch(e){say(e&&e.code==='img'?'Image summaries are not available here.':e&&e.code==='empty'?'No readable text found. For a scanned PDF, upload page images instead.':aiErr(e))}finally{b.disabled=false}},
+ exportData(){const o={app:'lpdp-planner',version:2,exported:new Date().toISOString()};for(const k of DOCS)o[k]=S[k];o.localFiles=FILES.filter(f=>f.local).map(({id,name,size,type,tag,added,sum})=>({id,name,size,type,tag,added,sum}));saveFile('study-planner-backup-'+today()+'.json',JSON.stringify(o,null,1))},
+ resetAll(b){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure? This erases everything';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Reset all data'}},5000);return}
+  lsSet('lpdp-planner-before-reset',JSON.stringify(S));for(const k of DOCS){S[k]=clone(DEF[k]);save(k)}b.dataset.sure='';b.textContent='Reset all data';fillInputs();renderAll();toast('All data reset. A copy was kept in this browser.')},
+ saveKey(){const v=$('#apiKey').value.trim();if(!/^sk-/.test(v)){toast('That does not look like an Anthropic API key.');return}lsSet(LSK,v);$('#apiKey').value='';renderAI();toast('Claude connected with your API key.')},
+ clearKey(){try{localStorage.removeItem(LSK)}catch(e){}renderAI();toast('API key removed from this browser.')}
+};
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b,e)}});
+document.addEventListener('input',e=>{const el=e.target;
+ if(el.dataset.bind&&el.type!=='radio'&&el.type!=='checkbox'&&el.tagName!=='SELECT'){onBind(el);return}
+ if(el.id==='fSearch'){fQuery=el.value;renderFiles();return}
+ if(/^sc[LRWS]$/.test(el.id))previewScore();
+ if(el.dataset.doc&&el.dataset.f==='note'){const d=S.lpdp.docs[el.dataset.doc]=S.lpdp.docs[el.dataset.doc]||{};d.note=el.value.slice(0,120);save('lpdp')}
+});
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.bind&&(el.type==='radio'||el.type==='checkbox'||el.tagName==='SELECT')){onBind(el);return}
+ if(el.dataset.blk!=null){toggleBlock(el.dataset.date,el.dataset.blk==='q'?'q':+el.dataset.blk,el.checked);return}
+ if(el.dataset.ms){const i=S.timeline.items.find(x=>x.id===el.dataset.ms);if(i){i.done=el.checked;save('timeline');renderTimeline()}return}
+ if(el.dataset.doc&&el.dataset.f!=='note'){const d=S.lpdp.docs[el.dataset.doc]=S.lpdp.docs[el.dataset.doc]||{};d[el.dataset.f]=el.value;save('lpdp');renderDocs();renderToday();return}
+ if(el.dataset.uni){const u=S.unis.list.find(x=>x.id===el.dataset.uni);if(u){u.status=el.value;save('unis')}return}
+ if(el.dataset.ftag){const f=FILES.find(x=>x.id===el.dataset.ftag);if(f){f.tag=el.value;if(f.local)saveLocalFiles();else if(ST.db)fcol().doc(f.id).update({tag:f.tag}).catch(()=>{});renderFiles()}return}
+ if(el.id==='fileIn'){upload([...el.files]);el.value='';return}
+ if(el.id==='importIn'){const file=el.files[0];el.value='';if(!file)return;file.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='lpdp-planner')throw 0;lsSet('lpdp-planner-before-import',JSON.stringify(S));for(const k of DOCS)if(o[k]){S[k]=merge(DEF[k],o[k]);save(k)}norm();fillInputs();renderAll();toast('Backup imported.')}).catch(()=>toast('That file is not a planner backup.'))}
+});
+$('#sessForm').addEventListener('submit',e=>{e.preventDefault();const m=Math.round(+$('#sMin').value);if(!isDate($('#sDate').value)||!(m>0))return;S.ielts.sessions.push({id:uid(),date:$('#sDate').value,skill:$('#sSkill').value,mins:Math.min(600,m),note:$('#sNote').value.trim().slice(0,140)});$('#sNote').value='';save('ielts');refresh();toast(m+' min logged.')});
+$('#scoreForm').addEventListener('submit',e=>{e.preventDefault();const v=['L','R','W','S'].map(k=>Math.round(parseFloat($('#sc'+k).value)*2)/2);if(v.some(n=>isNaN(n)||n<0||n>9)||!isDate($('#scDate').value))return;S.ielts.scores.push({id:uid(),date:$('#scDate').value,type:$('#scType').value,l:v[0],r:v[1],w:v[2],s:v[3],o:band(...v)});for(const k of 'LRWS')$('#sc'+k).value='';save('ielts');refresh();toast('Score saved: '+band(...v).toFixed(1)+' overall.')});
+$('#uniForm').addEventListener('submit',e=>{e.preventDefault();const o=parseFloat($('#uO').value);if(!$('#uName').value.trim()||isNaN(o))return;S.unis.list.push({id:uid(),name:$('#uName').value.trim().slice(0,80),program:$('#uProg').value.trim().slice(0,80),o,m:parseFloat($('#uM').value)||0,deadline:$('#uD').value,link:safeUrl($('#uL').value.trim()),status:'riset'});e.target.reset();save('unis');renderUnis()});
+$('#tForm').addEventListener('submit',e=>{e.preventDefault();const s=$('#tS').value;if(!$('#tT').value.trim()||!isDate(s))return;let en=$('#tE').value;if(!isDate(en)||en<s)en=s;S.timeline.items.push({id:uid(),t:$('#tT').value.trim().slice(0,80),s,e:en,cat:$('#tC').value,est:false,done:false});e.target.reset();save('timeline');renderTimeline()});
+
+async function upload(files){
+ if(!canUpload()||!files.length)return;const pr=$('#upProg'),cloud=ST.assets&&ST.mode==='cloud';let okN=0;
+ for(const [i,file] of files.entries()){pr.textContent=`Adding ${i+1} of ${files.length}: ${file.name}`;
+  if(file.size>32*1048576){pr.textContent=file.name+' is over 32 MB.';continue}
+  const id=uid(),rec={name:file.name.slice(0,140),size:file.size,type:file.type,tag:S.profile.uploadTag||'Other',added:today(),sum:null};
+  try{if(cloud){const r=await ST.assets.upload(file);rec.assetId=r.id;rec.size=r.sizeBytes||file.size;rec.type=r.contentType||file.type;await fcol().doc(id).set(rec);FILES.push(Object.assign({id},rec))}
+   else{await IDB.put(id,file);FILES.push(Object.assign({id,local:true},rec));saveLocalFiles()}
+   okN++;renderFiles()}catch(e){pr.textContent=`Could not add ${file.name}${e&&e.code==='quota_exceeded'?': storage is full.':'.'}`}}
+ if(okN===files.length)pr.textContent=`${okN} file${okN>1?'s':''} added.`;
+}
+const drop=$('#drop');
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{if(!canUpload())return;e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{if(!canUpload())return;e.preventDefault();upload([...(e.dataTransfer?.files||[])])});
+
+/* ---------- routing ---------- */
+const PAGES=['today','plan','scores','lpdp','universities','timeline','essays','materials','resources','account'];
+function route(){let h=location.hash.slice(1);if(!PAGES.includes(h))h='today';for(const p of PAGES)$('#p-'+p).classList.toggle('on',p===h);$$('.side a').forEach(a=>{if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});if(h==='scores')requestAnimationFrame(drawChart)}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+
+/* ---------- start ---------- */
+$('#sSkill').innerHTML=Object.entries(SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#impStatus').innerHTML=STATUS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('#sDate').value=today();$('#scDate').value=today();
+lsLoad();norm();FILES=localFiles();renderResources();renderPlan();fillInputs();renderAll();route();tmPaint();
+const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('#chartFig'));
+initCloud();
+}
+</script>
+</body>
+</html>

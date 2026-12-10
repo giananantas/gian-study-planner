@@ -16,6 +16,11 @@
    LAYOUT: left menu on desktop, scrolling tabs on mobile, one readable column of cards per page */
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#15181e);--sf:light-dark(#fff,#1c2028);--sf2:light-dark(#f8f8f6,#222731);--bd:light-dark(#e2e2dd,#2e3440);--ink:light-dark(#1f2430,#e3e5ea);--mut:light-dark(#5f6573,#a0a6b3);--br:light-dark(#2b4a7e,#9db4e0);--brs:light-dark(#e9eef6,#243049);--on:light-dark(#fff,#15181e);--ok:light-dark(#2f7a5f,#7cc4a5);--oks:light-dark(#e6f2ec,#1f3a31);--wa:light-dark(#9a5b13,#e0b070);--was:light-dark(#fbf1e2,#3a2f1e);--da:light-dark(#b03a2e,#ef8f84)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-palette=teal]{--bg:light-dark(#f1f5f5,#121a1c);--sf:light-dark(#fff,#182224);--sf2:light-dark(#f6f9f9,#1e2a2d);--bd:light-dark(#dbe5e5,#2a3a3d);--br:light-dark(#1d6470,#7cc7cf);--brs:light-dark(#e3f0f1,#1d3a3e);--on:light-dark(#fff,#121a1c)}
+:root[data-palette=sage]{--bg:light-dark(#f3f4ef,#151915);--sf:light-dark(#fff,#1b201b);--sf2:light-dark(#f7f8f4,#222822);--bd:light-dark(#dfe2d6,#2f372f);--br:light-dark(#48654f,#9ec5a6);--brs:light-dark(#e7eee6,#263427);--on:light-dark(#fff,#151915)}
+:root[data-palette=plum]{--bg:light-dark(#f5f3f6,#18151b);--sf:light-dark(#fff,#1f1b23);--sf2:light-dark(#f9f7fa,#26212b);--bd:light-dark(#e4dfe7,#352e3c);--br:light-dark(#6a4a7c,#c6a8d8);--brs:light-dark(#f0e9f4,#33283d);--on:light-dark(#fff,#18151b)}
+:root[data-palette=clay]{--bg:light-dark(#f5f2ee,#1a1614);--sf:light-dark(#fff,#211c19);--sf2:light-dark(#f9f7f4,#28221e);--bd:light-dark(#e4ddd5,#382f29);--br:light-dark(#8a4b3a,#e0a894);--brs:light-dark(#f4e9e4,#3a2923);--on:light-dark(#fff,#1a1614)}
+:root[data-palette=graphite]{--bg:light-dark(#f4f4f4,#141414);--sf:light-dark(#fff,#1c1c1c);--sf2:light-dark(#f8f8f8,#242424);--bd:light-dark(#e0e0e0,#333);--br:light-dark(#353b45,#d0d4da);--brs:light-dark(#ececee,#2c2c2e);--on:light-dark(#fff,#141414)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -407,8 +412,26 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
   <article class="card"><h2>What to avoid</h2><ul style="margin:8px 0 0;padding-left:20px"><li>Sites that sell "leaked" or "predicted" exam questions. IELTS questions are not published in advance.</li><li>Writing or Speaking "band calculators" that are not based on the official band descriptors.</li><li>Unofficial LPDP "insider" tips that contradict the official guidebook. When in doubt, the guidebook wins.</li></ul></article>
 </section>
 
+<style>
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:12px}
+.pal label{position:relative;display:flex;align-items:center;gap:10px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:500;font-size:15px}
+.pal input{position:absolute;opacity:0;pointer-events:none}.pal label:has(input:checked){border-color:var(--br);box-shadow:0 0 0 1px var(--br);background:var(--brs)}
+.pal label:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--br) 40%,transparent);outline-offset:2px}
+.sw{display:flex;flex:none}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.sw i+i{margin-left:-6px}
+</style>
 <section class="page" id="p-account">
-  <div class="ph"><h1>Settings and data</h1><p class="lead">Your name, time zone, Claude connection and backups.</p></div>
+  <div class="ph"><h1>Settings and data</h1><p class="lead">Colours, your name, time zone, Claude connection and backups.</p></div>
+  <article class="card" id="colours"><h2>Colours</h2><p class="small mut" style="margin-top:4px">Every theme is checked for comfortable contrast. Changes apply straight away and are saved with your data.</p>
+    <div class="pal" role="radiogroup" aria-label="Colour theme">
+      <label><input type="radio" name="palette" value="navy" data-bind="profile.palette"><span class="sw"><i style="background:#f4f4f2"></i><i style="background:#2b4a7e"></i></span>Navy</label>
+      <label><input type="radio" name="palette" value="teal" data-bind="profile.palette"><span class="sw"><i style="background:#f1f5f5"></i><i style="background:#1d6470"></i></span>Teal</label>
+      <label><input type="radio" name="palette" value="sage" data-bind="profile.palette"><span class="sw"><i style="background:#f3f4ef"></i><i style="background:#48654f"></i></span>Sage green</label>
+      <label><input type="radio" name="palette" value="plum" data-bind="profile.palette"><span class="sw"><i style="background:#f5f3f6"></i><i style="background:#6a4a7c"></i></span>Plum</label>
+      <label><input type="radio" name="palette" value="clay" data-bind="profile.palette"><span class="sw"><i style="background:#f5f2ee"></i><i style="background:#8a4b3a"></i></span>Clay</label>
+      <label><input type="radio" name="palette" value="graphite" data-bind="profile.palette"><span class="sw"><i style="background:#f4f4f4"></i><i style="background:#353b45"></i></span>Graphite</label>
+    </div>
+    <div class="fields" style="margin-top:14px;max-width:320px"><label>Light or dark<select data-bind="profile.appearance"><option value="system">Follow my device</option><option value="light">Always light</option><option value="dark">Always dark</option></select></label></div>
+  </article>
   <article class="card"><h2 style="margin-bottom:12px">You</h2>
     <div class="fields" style="max-width:520px"><label>Name<input data-bind="profile.name" maxlength="40"></label><label>Time zone<select data-bind="profile.tz"><option value="WIB">WIB (UTC+7)</option><option value="WITA">WITA (UTC+8)</option><option value="WIT">WIT (UTC+9)</option></select></label></div>
   </article>
@@ -525,7 +548,7 @@ const WEEKEND={
 };
 const KEYTASK={diag:'Finish the diagnostic mock across Saturday and Sunday',fond:'Write one full Task 2 essay and grade it',int:'One full timed Listening test and one full Reading test',sim:'One complete mock test across the weekend'};
 
-const DEF={profile:{name:'Gian',path:'B',customDate:'',testDate:'',weak:'W',level:'std',birth:'',ipk:'',cat:'umum',prog:'stem',loa:false,uploadTag:'IELTS Writing',wd:60,we:150,wdTime:'19:30',weTime:'09:00',tz:'WIB',start:''},ielts:{scores:[],sessions:[]},plan:{start:'',done:{}},lpdp:{docs:{}},unis:{imp:{program:'',level:'std',deadline:'',status:'riset',link:''},list:[]},timeline:{items:[]},essays:{contrib:'',ps:'',psLimit:'',fb:{}},interview:{lang:'en',log:[]}};
+const DEF={profile:{name:'Gian',path:'B',customDate:'',testDate:'',weak:'W',level:'std',birth:'',ipk:'',cat:'umum',prog:'stem',loa:false,uploadTag:'IELTS Writing',wd:60,we:150,wdTime:'19:30',weTime:'09:00',tz:'WIB',start:'',palette:'navy',appearance:'system'},ielts:{scores:[],sessions:[]},plan:{start:'',done:{}},lpdp:{docs:{}},unis:{imp:{program:'',level:'std',deadline:'',status:'riset',link:''},list:[]},timeline:{items:[]},essays:{contrib:'',ps:'',psLimit:'',fb:{}},interview:{lang:'en',log:[]}};
 const DOCS=Object.keys(DEF);
 const S=clone(DEF);
 let FILES=[];
@@ -536,7 +559,7 @@ const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=
 
 /* ---------- storage ---------- */
 function setStatus(k){const m={connecting:['','Connecting…'],saved:['saved','Saved to your Claude account'],saving:['saving','Saving…'],local:['saved','Saved in this browser'],err:['err','Could not save — retrying'],slow:['err','Storage is slow to answer'],full:['err','Storage full']}[k]||['',''];const el=$('#status');el.className='pill '+m[0];el.querySelector('span').textContent=m[1];el.title=m[1];renderStore()}
-function norm(){const N=v=>{const n=Number(v);return isFinite(n)?n:0};S.ielts.scores=(S.ielts.scores||[]).filter(x=>x&&isDate(x.date)).map(x=>({id:String(x.id||uid()),date:x.date,type:x.type==='official'?'official':'mock',l:N(x.l),r:N(x.r),w:N(x.w),s:N(x.s),o:N(x.o)}));S.ielts.sessions=(S.ielts.sessions||[]).filter(x=>x&&isDate(x.date)).map(x=>Object.assign({},x,{mins:N(x.mins)}));S.timeline.items=(S.timeline.items||[]).filter(x=>x&&isDate(x.s)&&isDate(x.e));S.unis.list=(S.unis.list||[]).filter(Boolean);S.interview.log=(S.interview.log||[]).filter(Boolean);if(!S.plan.done||typeof S.plan.done!=='object')S.plan.done={};S.profile.wd=clamp(+S.profile.wd||60,15,60);S.profile.we=clamp(+S.profile.we||150,120,180)}
+function norm(){const N=v=>{const n=Number(v);return isFinite(n)?n:0};S.ielts.scores=(S.ielts.scores||[]).filter(x=>x&&isDate(x.date)).map(x=>({id:String(x.id||uid()),date:x.date,type:x.type==='official'?'official':'mock',l:N(x.l),r:N(x.r),w:N(x.w),s:N(x.s),o:N(x.o)}));S.ielts.sessions=(S.ielts.sessions||[]).filter(x=>x&&isDate(x.date)).map(x=>Object.assign({},x,{mins:N(x.mins)}));S.timeline.items=(S.timeline.items||[]).filter(x=>x&&isDate(x.s)&&isDate(x.e));S.unis.list=(S.unis.list||[]).filter(Boolean);S.interview.log=(S.interview.log||[]).filter(Boolean);if(!S.plan.done||typeof S.plan.done!=='object')S.plan.done={};S.profile.wd=clamp(+S.profile.wd||60,15,60);S.profile.we=clamp(+S.profile.we||150,120,180);if(!['navy','teal','sage','plum','clay','graphite'].includes(S.profile.palette))S.profile.palette='navy';if(!['system','light','dark'].includes(S.profile.appearance))S.profile.appearance='system'}
 function lsSave(){lsSet(LS,JSON.stringify(S))}
 function lsLoad(){const t=lsGet(LS)||lsGet('lpdp-lab-v1');if(!t)return;try{const o=JSON.parse(t);for(const k of DOCS)if(o&&o[k])S[k]=merge(DEF[k],o[k])}catch(e){}}
 const dpath=n=>'data/users/'+ST.id+'/'+n;
@@ -569,7 +592,7 @@ async function initCloud(){
   const toWrite=[];
   snaps.forEach((sn,i)=>{const n=DOCS[i];if(sn.exists){if(ST.dirty[n])toWrite.push(n);else S[n]=merge(DEF[n],sn.data()||{})}else if(!sn.metadata.fromCache&&JSON.stringify(S[n])!==JSON.stringify(DEF[n]))toWrite.push(n);ST.loaded[n]=true});
   try{const fs=await fcol().get();FILES=fs.docs.map(d=>Object.assign({id:d.id},clone(d.data()||{}))).concat(localFiles())}catch(e){}
-  clearTimeout(slow);ST.mode='cloud';norm();setStatus('saved');lsSave();fillInputs();renderAll();
+  clearTimeout(slow);ST.mode='cloud';norm();applyTheme();setStatus('saved');lsSave();fillInputs();renderAll();
   for(const n of toWrite)flush(n);
  }catch(e){clearTimeout(slow);ST.mode='local';setStatus('local');renderFiles()}
 }
@@ -581,6 +604,10 @@ const IDB={d:null,open(){return this.d?Promise.resolve(this.d):new Promise((ok,n
 function localFiles(){try{return (JSON.parse(lsGet(LSF)||'[]')||[]).filter(f=>f&&f.id).map(f=>Object.assign(f,{local:true}))}catch(e){return []}}
 function saveLocalFiles(){lsSet(LSF,JSON.stringify(FILES.filter(f=>f.local)))}
 
+/* ---------- theme ---------- */
+const HOST_THEME=document.documentElement.getAttribute('data-theme');
+function applyTheme(){const r=document.documentElement,p=S.profile.palette||'navy',a=S.profile.appearance||'system';if(p==='navy')r.removeAttribute('data-palette');else r.setAttribute('data-palette',p);if(a==='light'||a==='dark')r.setAttribute('data-theme',a);else if(HOST_THEME)r.setAttribute('data-theme',HOST_THEME);else r.removeAttribute('data-theme')}
+
 /* ---------- binding ---------- */
 function getP(p){return p.split('.').reduce((o,k)=>o==null?undefined:o[k],S)}
 function setP(p,v){const a=p.split('.');let o=S;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
@@ -589,6 +616,7 @@ function onBind(el){
  const p=el.dataset.bind;let v;
  if(el.type==='checkbox')v=el.checked;else if(el.type==='radio'){if(!el.checked)return;v=el.value}else if(el.type==='number'||el.hasAttribute('data-num'))v=el.value===''?'':Number(el.value);else v=el.value;
  setP(p,v);save(p.split('.')[0]);
+ if(p==='profile.palette'||p==='profile.appearance'){applyTheme();toast('Colours updated.');return}
  if(p.startsWith('essays.'))renderEssayMeters();else if(p==='interview.lang'||p==='profile.uploadTag'){}else refresh();
 }
 
@@ -948,7 +976,7 @@ const ACT={
   catch(e){say(e&&e.code==='img'?'Image summaries are not available here.':e&&e.code==='empty'?'No readable text found. For a scanned PDF, upload page images instead.':aiErr(e))}finally{b.disabled=false}},
  exportData(){const o={app:'lpdp-planner',version:2,exported:new Date().toISOString()};for(const k of DOCS)o[k]=S[k];o.localFiles=FILES.filter(f=>f.local).map(({id,name,size,type,tag,added,sum})=>({id,name,size,type,tag,added,sum}));saveFile('study-planner-backup-'+today()+'.json',JSON.stringify(o,null,1))},
  resetAll(b){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sure? This erases everything';setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='Reset all data'}},5000);return}
-  lsSet('lpdp-planner-before-reset',JSON.stringify(S));for(const k of DOCS){S[k]=clone(DEF[k]);save(k)}b.dataset.sure='';b.textContent='Reset all data';fillInputs();renderAll();toast('All data reset. A copy was kept in this browser.')},
+  lsSet('lpdp-planner-before-reset',JSON.stringify(S));for(const k of DOCS){S[k]=clone(DEF[k]);save(k)}b.dataset.sure='';b.textContent='Reset all data';applyTheme();fillInputs();renderAll();toast('All data reset. A copy was kept in this browser.')},
  saveKey(){const v=$('#apiKey').value.trim();if(!/^sk-/.test(v)){toast('That does not look like an Anthropic API key.');return}lsSet(LSK,v);$('#apiKey').value='';renderAI();toast('Claude connected with your API key.')},
  clearKey(){try{localStorage.removeItem(LSK)}catch(e){}renderAI();toast('API key removed from this browser.')}
 };
@@ -969,7 +997,7 @@ document.addEventListener('change',e=>{const el=e.target;
  if(el.dataset.uni){const u=S.unis.list.find(x=>x.id===el.dataset.uni);if(u){u.status=el.value;save('unis')}return}
  if(el.dataset.ftag){const f=FILES.find(x=>x.id===el.dataset.ftag);if(f){f.tag=el.value;if(f.local)saveLocalFiles();else if(ST.db)fcol().doc(f.id).update({tag:f.tag}).catch(()=>{});renderFiles()}return}
  if(el.id==='fileIn'){upload([...el.files]);el.value='';return}
- if(el.id==='importIn'){const file=el.files[0];el.value='';if(!file)return;file.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='lpdp-planner')throw 0;lsSet('lpdp-planner-before-import',JSON.stringify(S));for(const k of DOCS)if(o[k]){S[k]=merge(DEF[k],o[k]);save(k)}norm();fillInputs();renderAll();toast('Backup imported.')}).catch(()=>toast('That file is not a planner backup.'))}
+ if(el.id==='importIn'){const file=el.files[0];el.value='';if(!file)return;file.text().then(t=>{const o=JSON.parse(t);if(!o||o.app!=='lpdp-planner')throw 0;lsSet('lpdp-planner-before-import',JSON.stringify(S));for(const k of DOCS)if(o[k]){S[k]=merge(DEF[k],o[k]);save(k)}norm();applyTheme();fillInputs();renderAll();toast('Backup imported.')}).catch(()=>toast('That file is not a planner backup.'))}
 });
 $('#sessForm').addEventListener('submit',e=>{e.preventDefault();const m=Math.round(+$('#sMin').value);if(!isDate($('#sDate').value)||!(m>0))return;S.ielts.sessions.push({id:uid(),date:$('#sDate').value,skill:$('#sSkill').value,mins:Math.min(600,m),note:$('#sNote').value.trim().slice(0,140)});$('#sNote').value='';save('ielts');refresh();toast(m+' min logged.')});
 $('#scoreForm').addEventListener('submit',e=>{e.preventDefault();const v=['L','R','W','S'].map(k=>Math.round(parseFloat($('#sc'+k).value)*2)/2);if(v.some(n=>isNaN(n)||n<0||n>9)||!isDate($('#scDate').value))return;S.ielts.scores.push({id:uid(),date:$('#scDate').value,type:$('#scType').value,l:v[0],r:v[1],w:v[2],s:v[3],o:band(...v)});for(const k of 'LRWS')$('#sc'+k).value='';save('ielts');refresh();toast('Score saved: '+band(...v).toFixed(1)+' overall.')});
@@ -1000,7 +1028,7 @@ window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 $('#sSkill').innerHTML=Object.entries(SK).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 $('#impStatus').innerHTML=STATUS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
 $('#sDate').value=today();$('#scDate').value=today();
-lsLoad();norm();FILES=localFiles();renderResources();renderPlan();fillInputs();renderAll();route();tmPaint();
+lsLoad();norm();applyTheme();FILES=localFiles();renderResources();renderPlan();fillInputs();renderAll();route();tmPaint();
 const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe($('#chartFig'));
 initCloud();
 }
